@@ -50,8 +50,33 @@ const journal = (
   date,
   aiUse: { mode, tool: "", whatWasGenerated: "" },
 });
-const reviews: Review[] = [],
-  tasks: Task[] = [];
+const activeTask = (id: string): Task => ({
+  ...common,
+  id,
+  createdAt: "2026-11-01T00:00:00Z",
+  trackId: "track",
+  title: `Task ${id}`,
+  description: "",
+  status: "done",
+  priority: "normal",
+  dueDate: null,
+  estimatedMinutes: null,
+  actualMinutes: null,
+  tags: [],
+});
+
+const reviews: Review[] = [];
+const tasks: Task[] = [
+  "task-a",
+  "task-b",
+  "task-c",
+  "task-d",
+  "a",
+  "b",
+  "c",
+  "d",
+].map(activeTask);
+
 describe("competency computation", () => {
   it("task completion does not create evidence", () =>
     expect(
@@ -124,16 +149,32 @@ describe("competency computation", () => {
     );
   });
   it("13-day repeat remains Demonstrated", () => {
+    const js = [
+      journal("j1", "2026-11-01", "unassisted"),
+      journal("j2", "2026-11-14", "unassisted"),
+    ];
     const e = [
-      make("a", "IC-1", "2026-11-01", "task-a", "context-a"),
-      make("b", "IC-1", "2026-11-14", "task-b", "context-b"),
+      {
+        ...make("a", "IC-1", "2026-11-01", "task-a"),
+        linkUrl: null,
+        journalEntryId: "j1",
+      },
+      {
+        ...make("b", "IC-1", "2026-11-14", "task-b"),
+        linkUrl: null,
+        journalEntryId: "j2",
+      },
       make("c", "IC-2", "2026-11-14", "task-c"),
-      make("d", "IC-3", "2026-11-14", "task-d"),
+      {
+        ...make("d", "IC-3", "2026-11-14", "task-d"),
+        linkUrl: null,
+        journalEntryId: "j2",
+      },
     ];
     const result = computeCompetencies(
       e,
       reviews,
-      [],
+      js,
       tasks,
       new Date("2026-11-20T12:00:00Z"),
     )[0];

@@ -68,7 +68,9 @@ export default function CompetenciesView({
       setStatusMessage(success);
     } catch (error) {
       setStatusMessage(
-        error instanceof Error ? error.message : "Action could not be completed.",
+        error instanceof Error
+          ? error.message
+          : "Action could not be completed.",
       );
     }
   }
@@ -149,7 +151,13 @@ export default function CompetenciesView({
         Task completion never changes competency status. Deleting evidence
         recalculates status immediately.
       </p>
-      <p id="competency-status-message" ref={statusRef} role="status" aria-live="polite" tabIndex={-1}>
+      <p
+        id="competency-status-message"
+        ref={statusRef}
+        role="status"
+        aria-live="polite"
+        tabIndex={-1}
+      >
         {statusMessage}
       </p>
       {computed.map((item) => (
@@ -302,7 +310,8 @@ export default function CompetenciesView({
                           onClick={() => {
                             if (confirm("Permanently delete review?"))
                               void runAction(
-                                () => persistence.reviews.permanentlyDelete(r.id),
+                                () =>
+                                  persistence.reviews.permanentlyDelete(r.id),
                                 "Review permanently deleted.",
                               );
                           }}
@@ -317,7 +326,11 @@ export default function CompetenciesView({
           ))}
         </article>
       ))}
-      <form className="workspace-form" onSubmit={saveEvidence} aria-describedby="competency-status-message">
+      <form
+        className="workspace-form"
+        onSubmit={saveEvidence}
+        aria-describedby="competency-status-message"
+      >
         <h3>{editId ? "Edit evidence" : "Add evidence"}</h3>
         <label>
           Competency
@@ -426,7 +439,11 @@ export default function CompetenciesView({
           )}
         </div>
       </form>
-      <form className="workspace-form" onSubmit={saveReview} aria-describedby="competency-status-message">
+      <form
+        className="workspace-form"
+        onSubmit={saveReview}
+        aria-describedby="competency-status-message"
+      >
         <h3>{reviewId ? "Edit review" : "Add review"}</h3>
         <label>
           Evidence
@@ -499,32 +516,99 @@ export default function CompetenciesView({
           </button>
         </div>
       </form>
-      <section className="deleted-records" aria-labelledby="deleted-competency-records">
+      <section
+        className="deleted-records"
+        aria-labelledby="deleted-competency-records"
+      >
         <h3 id="deleted-competency-records">Deleted evidence and reviews</h3>
-        <p>Restore evidence before restoring its reviews. Permanently deleting evidence also deletes its associated reviews.</p>
-        {deletedEvidence.length === 0 && deletedReviews.length === 0 ? <p>No deleted competency records.</p> : null}
+        <p>
+          Restore evidence before restoring its reviews. Permanently deleting
+          evidence also deletes its associated reviews.
+        </p>
+        {deletedEvidence.length === 0 && deletedReviews.length === 0 ? (
+          <p>No deleted competency records.</p>
+        ) : null}
         {deletedEvidence.map((item) => (
           <article className="evidence-row" key={item.id}>
-            <strong>{item.title}</strong> · {item.criterionKey} · deleted {item.deletedAt}
+            <strong>{item.title}</strong> · {item.criterionKey} · deleted{" "}
+            {item.deletedAt}
             <div className="form-actions">
-              <button type="button" className="secondary" onClick={() => void runAction(() => persistence.evidence.restore(item.id), "Evidence restored; status recalculated.")}>Restore</button>
-              <button type="button" className="danger" onClick={() => { if (confirm("Permanently delete this evidence and all associated reviews? This cannot be undone.")) void runAction(() => persistence.evidence.permanentlyDelete(item.id), "Evidence and associated reviews permanently deleted."); }}>Permanently delete</button>
+              <button
+                type="button"
+                className="secondary"
+                onClick={() =>
+                  void runAction(
+                    () => persistence.evidence.restore(item.id),
+                    "Evidence restored; status recalculated.",
+                  )
+                }
+              >
+                Restore
+              </button>
+              <button
+                type="button"
+                className="danger"
+                onClick={() => {
+                  if (
+                    confirm(
+                      "Permanently delete this evidence and all associated reviews? This cannot be undone.",
+                    )
+                  )
+                    void runAction(
+                      () => persistence.evidence.permanentlyDelete(item.id),
+                      "Evidence and associated reviews permanently deleted.",
+                    );
+                }}
+              >
+                Permanently delete
+              </button>
             </div>
           </article>
         ))}
         {deletedReviews.map((item) => (
           <article className="review-row" key={item.id}>
-            <strong>{item.reviewerLabel}</strong> · {item.outcome} · deleted {item.deletedAt}
+            <strong>{item.reviewerLabel}</strong> · {item.outcome} · deleted{" "}
+            {item.deletedAt}
             <p>{item.feedback}</p>
             <div className="form-actions">
-              <button type="button" className="secondary" disabled={deletedEvidence.some((e) => e.id === item.evidenceId)} onClick={() => void runAction(() => persistence.reviews.restore(item.id), "Review restored.")}>Restore</button>
-              <button type="button" className="danger" onClick={() => { if (confirm("Permanently delete this review? This cannot be undone.")) void runAction(() => persistence.reviews.permanentlyDelete(item.id), "Review permanently deleted."); }}>Permanently delete</button>
+              <button
+                type="button"
+                className="secondary"
+                disabled={deletedEvidence.some((e) => e.id === item.evidenceId)}
+                onClick={() =>
+                  void runAction(
+                    () => persistence.reviews.restore(item.id),
+                    "Review restored.",
+                  )
+                }
+              >
+                Restore
+              </button>
+              <button
+                type="button"
+                className="danger"
+                onClick={() => {
+                  if (
+                    confirm(
+                      "Permanently delete this review? This cannot be undone.",
+                    )
+                  )
+                    void runAction(
+                      () => persistence.reviews.permanentlyDelete(item.id),
+                      "Review permanently deleted.",
+                    );
+                }}
+              >
+                Permanently delete
+              </button>
             </div>
           </article>
         ))}
       </section>
       <p>
-        Reviews and reviewer labels are self-reported. Selecting “External” does not authenticate the reviewer or independently verify the feedback. Competency thresholds remain NEEDS APPROVAL.
+        Reviews and reviewer labels are self-reported. Selecting “External” does
+        not authenticate the reviewer or independently verify the feedback.
+        Competency thresholds remain NEEDS APPROVAL.
       </p>
     </section>
   );

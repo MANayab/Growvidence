@@ -37,7 +37,11 @@ const isValidDate = (date: string) =>
   /^\d{4}-\d{2}-\d{2}$/.test(date) &&
   Number.isFinite(Date.parse(date + "T00:00:00Z")) &&
   new Date(Date.parse(date + "T00:00:00Z")).toISOString().slice(0, 10) === date;
-function qualifies(e: Evidence, rule: CriterionRuleLike, journals: JournalEntry[]) {
+function qualifies(
+  e: Evidence,
+  rule: CriterionRuleLike,
+  journals: JournalEntry[],
+) {
   const hasLink = !!e.linkUrl && /^https?:\/\//i.test(e.linkUrl);
   const entry = journals.find((x) => x.id === e.journalEntryId && !x.deletedAt);
   return (
@@ -46,7 +50,11 @@ function qualifies(e: Evidence, rule: CriterionRuleLike, journals: JournalEntry[
   );
 }
 type CriterionRuleLike = { requiresUnassisted: boolean };
-function linkedRecordsAreActive(e: Evidence, journals: JournalEntry[], tasks: Task[]) {
+function linkedRecordsAreActive(
+  e: Evidence,
+  journals: JournalEntry[],
+  tasks: Task[],
+) {
   if (e.journalEntryId) {
     const journal = journals.find((x) => x.id === e.journalEntryId);
     if (!journal || journal.deletedAt) return false;
@@ -121,7 +129,8 @@ export function computeCompetencies(
           ((a.taskId && b.taskId && a.taskId !== b.taskId) ||
             (a.context &&
               b.context &&
-              a.context.trim().toLowerCase() !== b.context.trim().toLowerCase()))
+              a.context.trim().toLowerCase() !==
+                b.context.trim().toLowerCase()))
         );
       }),
     );

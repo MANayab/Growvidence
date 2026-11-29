@@ -29,10 +29,14 @@ export class IndexedDbEvidenceRepository {
     const tx = this.database.transaction(stores, "readwrite");
     void tx.done.catch(() => undefined);
     if (item.journalEntryId) {
-      const journal = await tx.objectStore("journalEntries").get(item.journalEntryId);
+      const journal = await tx
+        .objectStore("journalEntries")
+        .get(item.journalEntryId);
       if (!journal || journal.deletedAt) {
         tx.abort();
-        throw new Error("Evidence must link to an existing, active journal entry.");
+        throw new Error(
+          "Evidence must link to an existing, active journal entry.",
+        );
       }
     }
     if (item.taskId) {
@@ -62,10 +66,15 @@ export class IndexedDbEvidenceRepository {
     if (!rule?.criteria.some((c) => c.key === item.criterionKey)) {
       throw new Error("The evidence criterion is no longer valid.");
     }
-    const tx = this.database.transaction(["evidence", "journalEntries", "tasks"], "readwrite");
+    const tx = this.database.transaction(
+      ["evidence", "journalEntries", "tasks"],
+      "readwrite",
+    );
     void tx.done.catch(() => undefined);
     if (item.journalEntryId) {
-      const journal = await tx.objectStore("journalEntries").get(item.journalEntryId);
+      const journal = await tx
+        .objectStore("journalEntries")
+        .get(item.journalEntryId);
       if (!journal || journal.deletedAt) {
         tx.abort();
         throw new Error("Restore the linked journal entry first.");
@@ -79,16 +88,19 @@ export class IndexedDbEvidenceRepository {
       }
     }
     const now = new Date().toISOString();
-    await tx.objectStore("evidence").put(
-      EvidenceSchema.parse({ ...item, deletedAt: null, updatedAt: now }),
-    );
+    await tx
+      .objectStore("evidence")
+      .put(EvidenceSchema.parse({ ...item, deletedAt: null, updatedAt: now }));
     await tx.done;
   }
   async permanentlyDelete(id: string): Promise<void> {
     const tx = this.database.transaction(["evidence", "reviews"], "readwrite");
     void tx.done.catch(() => undefined);
     for (
-      let cursor = await tx.objectStore("reviews").index("by_evidenceId").openCursor(id);
+      let cursor = await tx
+        .objectStore("reviews")
+        .index("by_evidenceId")
+        .openCursor(id);
       cursor;
       cursor = await cursor.continue()
     ) {
