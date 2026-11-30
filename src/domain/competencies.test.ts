@@ -142,7 +142,7 @@ describe("competency computation", () => {
     expect(a.criteria[0].satisfied).toBe(true);
     expect(a.status).toBe("In progress");
   });
-  it("14-day boundary requires different task/context and later evidence", () => {
+  it("14-day repeat remains unapproved until rubric approval", () => {
     const js = [
       journal("j1", "2026-11-01", "unassisted"),
       journal("j2", "2026-11-15", "unassisted"),
@@ -166,10 +166,10 @@ describe("competency computation", () => {
       },
     ];
     expect(computeCompetencies(e, reviews, js, tasks)[0].status).toBe(
-      "Consistent",
+      "Needs approval",
     );
   });
-  it("13-day repeat remains Demonstrated", () => {
+  it("13-day repeat remains unapproved until rubric approval", () => {
     const js = [
       journal("j1", "2026-11-01", "unassisted"),
       journal("j2", "2026-11-14", "unassisted"),
@@ -199,9 +199,9 @@ describe("competency computation", () => {
       tasks,
       new Date("2026-11-20T12:00:00Z"),
     )[0];
-    expect(result.status).toBe("Demonstrated");
+    expect(result.status).toBe("Needs approval");
   });
-  it("same-day repeat remains Demonstrated", () => {
+  it("same-day repeat remains unapproved until rubric approval", () => {
     const journals = [
       journal("j1", "2026-11-01", "unassisted"),
       journal("j2", "2026-11-01", "unassisted"),
@@ -226,7 +226,7 @@ describe("competency computation", () => {
     ];
     expect(
       computeCompetencies(evidence, reviews, journals, tasks)[0].status,
-    ).toBe("Demonstrated");
+    ).toBe("Needs approval");
   });
   it("self and externally labelled confirm reviews do not elevate status", () => {
     const e = [
@@ -255,12 +255,12 @@ describe("competency computation", () => {
       reviewedAt: "2026-11-01T00:00:00Z",
     };
     expect(computeCompetencies(e, [r], j, tasks)[0].status).toBe(
-      "Demonstrated",
+      "Needs approval",
     );
     expect(
       computeCompetencies(e, [{ ...r, reviewerType: "external" }], j, tasks)[0]
         .status,
-    ).toBe("Demonstrated");
+    ).toBe("Needs approval");
   });
   it("future-dated evidence cannot satisfy a criterion or repeat consistency", () => {
     const e = [
