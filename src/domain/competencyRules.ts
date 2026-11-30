@@ -8,6 +8,7 @@ export type CriterionRule = {
 };
 export type CompetencyDefinition = {
   slug: CompetencySlug;
+  approvalStatus: "needs_approval" | "approved";
   title: string;
   description: string;
   criteria: CriterionRule[];
@@ -27,6 +28,7 @@ const c = (
 export const COMPETENCY_RULES: CompetencyDefinition[] = [
   {
     slug: "independent_coding",
+    approvalStatus: "needs_approval",
     title: "Independent coding",
     description: "Build and explain working solutions independently.",
     criteria: [
@@ -51,6 +53,7 @@ export const COMPETENCY_RULES: CompetencyDefinition[] = [
   },
   {
     slug: "debugging",
+    approvalStatus: "needs_approval",
     title: "Debugging",
     description: "Reproduce defects, test hypotheses and verify fixes.",
     criteria: [
@@ -73,6 +76,7 @@ export const COMPETENCY_RULES: CompetencyDefinition[] = [
   },
   {
     slug: "architecture",
+    approvalStatus: "needs_approval",
     title: "Architecture",
     description: "Describe system boundaries and trade-offs.",
     criteria: [
@@ -95,6 +99,7 @@ export const COMPETENCY_RULES: CompetencyDefinition[] = [
   },
   {
     slug: "testing",
+    approvalStatus: "needs_approval",
     title: "Testing",
     description: "Practice behavior, boundary and regression testing.",
     criteria: [
@@ -117,6 +122,7 @@ export const COMPETENCY_RULES: CompetencyDefinition[] = [
   },
   {
     slug: "commercial_validation",
+    approvalStatus: "needs_approval",
     title: "Commercial validation",
     description: "Validate user problems ethically.",
     criteria: [
@@ -139,6 +145,7 @@ export const COMPETENCY_RULES: CompetencyDefinition[] = [
   },
   {
     slug: "technical_fundamentals",
+    approvalStatus: "needs_approval",
     title: "Technical fundamentals",
     description: "Apply and explain language, browser and data concepts.",
     criteria: [
