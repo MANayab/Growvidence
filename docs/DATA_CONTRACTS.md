@@ -307,4 +307,4 @@ Evidence restoration revalidates its criterion and any linked journal/task recor
 Evidence linked to a journal entry or task that is missing or soft-deleted is excluded from both qualifying evidence and competency progress. This is distinct from save/restore validation: calculation must also guard against records becoming deleted after evidence was saved. Regression coverage added; local execution remained pending at the time of this dated note.
 
 ### Verification update — 2026-11-30
-Exact-head GitHub Actions CI passed on `1376b394` (run 46438536487), including the linked-record, local-calendar-date and future-evidence explanation tests. Manual browser accessibility validation remains outstanding.
+Exact-head GitHub Actions CI passed on `a44f071` (run 46439252932), including the linked-record, local-calendar-date, future-evidence explanation and unapproved-rubric gating tests. Manual browser accessibility validation remains outstanding.
