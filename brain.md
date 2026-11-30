@@ -184,4 +184,4 @@ Read-time competency computation also ignores evidence whose optional linked jou
 - **Reported issue:** Competency computation compared date-only evidence against `now.toISOString()`, which uses UTC. In positive-offset time zones, evidence created shortly after local midnight could be treated as future-dated until UTC crossed midnight.
 - **Root cause:** The computation used a UTC date boundary for learner-facing local calendar dates; the fallback evidence date also sliced the UTC timestamp instead of converting it to the browser's local calendar date.
 - **Fix:** Derive the current and fallback evidence dates with local calendar getters, and calculate staleness from date-only calendar-day values. Add a regression test using `Asia/Kolkata` at a UTC/local date boundary. Code fix: `97ea6a2`; test fixture correction: `2ee9357`.
-- **Verification:** The exact-head CI run after the fix is being rerun; do not mark this verified until that run passes.
+- **Verification:** Exact-head CI passed on `1376b394` (run 46438536487), including the local-date regression and future-evidence explanation tests. Manual browser accessibility validation remains outstanding.
