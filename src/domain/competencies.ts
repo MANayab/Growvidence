@@ -97,17 +97,13 @@ export function computeCompetencies(
           qualifies(e, rule, journals)
         );
       });
-      const any = evidence.some((e) => {
-        const date = evidenceDate(e, journals);
-        return (
+      const any = evidence.some(
+        (e) =>
           !e.deletedAt &&
           linkedRecordsAreActive(e, journals, tasks) &&
           e.competencySlug === comp.slug &&
-          e.criterionKey === rule.key &&
-          isValidDate(date) &&
-          date <= today
-        );
-      });
+          e.criterionKey === rule.key,
+      );
       return {
         criterionKey: rule.key,
         label: rule.label,
@@ -117,7 +113,7 @@ export function computeCompetencies(
         explanation: good.length
           ? "Satisfied by " + good.length + " qualifying item(s)."
           : any
-            ? "Evidence is present but does not satisfy this criterion's rules, or is dated in the future."
+            ? "Evidence is present but invalid, future-dated, or does not satisfy this criterion's requirements."
             : "No qualifying evidence yet.",
       };
     });
