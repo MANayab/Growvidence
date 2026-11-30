@@ -160,12 +160,12 @@ export function computeCompetencies(
       status === "Needs approval"
         ? "All mandatory criteria have qualifying evidence, but this rubric is not approved. Demonstrated or Consistent status cannot be assigned yet."
         : status === "Consistent"
-        ? "Mandatory criteria are evidenced and a repeat at least 14 days later in a distinct context/task exists. Reviews entered in this app are self-reported and do not independently verify competency."
-        : status === "Demonstrated"
-          ? "Every mandatory criterion has qualifying evidence; a qualifying repeat is not yet met. Reviews entered in this app are self-reported and do not independently verify competency."
-          : status === "In progress"
-            ? "Evidence exists, but mandatory criteria are still missing."
-            : "No evidence has been recorded.";
+          ? "Mandatory criteria are evidenced and a repeat at least 14 days later in a distinct context/task exists. Reviews entered in this app are self-reported and do not independently verify competency."
+          : status === "Demonstrated"
+            ? "Every mandatory criterion has qualifying evidence; a qualifying repeat is not yet met. Reviews entered in this app are self-reported and do not independently verify competency."
+            : status === "In progress"
+              ? "Evidence exists, but mandatory criteria are still missing."
+              : "No evidence has been recorded.";
     return {
       slug: comp.slug,
       title: comp.title,
