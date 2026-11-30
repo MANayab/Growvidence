@@ -178,3 +178,10 @@ Read-time competency computation also ignores evidence whose optional linked jou
 - **Reported issue:** Competency tests were missing task fixtures required for linked-task scenarios.
 - **Resolution evidence:** Commit `af4b888` is titled `fix: add active task fixtures to competency tests`. The later full local suite passed 64/64 tests, including 11 competency-domain tests, and exact-head CI passed on commit `6a95294`.
 - **Follow-up:** Keep active task fixtures explicit in tests that exercise evidence linked to tasks; include missing, inactive/soft-deleted, and valid active linked-task cases where relevant.
+
+
+### 3. Local calendar date versus UTC — 2026-11-30
+- **Reported issue:** Competency computation compared date-only evidence against `now.toISOString()`, which uses UTC. In positive-offset time zones, evidence created shortly after local midnight could be treated as future-dated until UTC crossed midnight.
+- **Root cause:** The computation used a UTC date boundary for learner-facing local calendar dates; the fallback evidence date also sliced the UTC timestamp instead of converting it to the browser's local calendar date.
+- **Fix:** Derive the current and fallback evidence dates with local calendar getters, and calculate staleness from date-only calendar-day values. Add a regression test using `Asia/Kolkata` at a UTC/local date boundary. Code fix: `97ea6a2`; test fixture correction: `2ee9357`.
+- **Verification:** The exact-head CI run after the fix is being rerun; do not mark this verified until that run passes.
