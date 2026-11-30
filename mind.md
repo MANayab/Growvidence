@@ -133,4 +133,4 @@ Competency status is calculated from qualifying evidence, not completed tasks. U
 
 
 ### Linked-record integrity update — 2026-11-27
-Competency computation now guards active linked journal/task references: missing or deleted linked records are excluded from status progress and qualifying evidence. This does not change rubric thresholds; they remain NEEDS APPROVAL. The exact-head CI run 46438536487 passed on `1376b394`, including the linked-record regression coverage.
+Competency computation now guards active linked journal/task references: missing or deleted linked records are excluded from status progress and qualifying evidence. Rubric thresholds remain NEEDS APPROVAL; complete evidence under an unapproved rubric yields Needs approval. Exact-head CI passed on `a44f071` (run 46439252932), including the linked-record and approval-gate regression coverage.
