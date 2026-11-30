@@ -11,7 +11,11 @@ import {
   STALE_AFTER_DAYS,
 } from "./competencyRules";
 export type CompetencyStatus =
-  "Not started" | "In progress" | "Demonstrated" | "Consistent";
+  | "Not started"
+  | "In progress"
+  | "Needs approval"
+  | "Demonstrated"
+  | "Consistent";
 export type CriterionAssessment = {
   criterionKey: string;
   label: string;
@@ -140,9 +144,11 @@ export function computeCompetencies(
       }),
     );
     const status: CompetencyStatus = complete
-      ? repeat
-        ? "Consistent"
-        : "Demonstrated"
+      ? comp.approvalStatus === "approved"
+        ? repeat
+          ? "Consistent"
+          : "Demonstrated"
+        : "Needs approval"
       : criteria.some((criterion) => criterion.evidence.length > 0)
         ? "In progress"
         : "Not started";
@@ -151,7 +157,9 @@ export function computeCompetencies(
     const age = last ? calendarDay(today) - calendarDay(last) : 0;
     const stale = !!last && age > STALE_AFTER_DAYS;
     const explanation =
-      status === "Consistent"
+      status === "Needs approval"
+        ? "All mandatory criteria have qualifying evidence, but this rubric is not approved. Demonstrated or Consistent status cannot be assigned yet."
+        : status === "Consistent"
         ? "Mandatory criteria are evidenced and a repeat at least 14 days later in a distinct context/task exists. Reviews entered in this app are self-reported and do not independently verify competency."
         : status === "Demonstrated"
           ? "Every mandatory criterion has qualifying evidence; a qualifying repeat is not yet met. Reviews entered in this app are self-reported and do not independently verify competency."
