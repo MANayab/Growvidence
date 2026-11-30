@@ -50,7 +50,12 @@ export default function CompetenciesView({
     [reviewer, setReviewer] = useState(""),
     [feedback, setFeedback] = useState(""),
     [outcome, setOutcome] = useState<Review["outcome"]>("confirm"),
-    [statusMessage, setStatusMessage] = useState("");
+    [statusMessage, setStatusMessage] = useState(""),
+    [statusRevision, setStatusRevision] = useState(0);
+  function announce(message: string) {
+    setStatusMessage(message);
+    setStatusRevision((revision) => revision + 1);
+  }
   async function refresh() {
     const [e, r] = await Promise.all([
       persistence.evidence.list({ includeDeleted: true }),
@@ -65,9 +70,9 @@ export default function CompetenciesView({
     try {
       await action();
       await refresh();
-      setStatusMessage(success);
+      announce(success);
     } catch (error) {
-      setStatusMessage(
+      announce(
         error instanceof Error
           ? error.message
           : "Action could not be completed.",
@@ -75,11 +80,17 @@ export default function CompetenciesView({
     }
   }
   useEffect(() => {
-    void refresh();
+    void refresh().catch((error: unknown) => {
+      announce(
+        error instanceof Error
+          ? error.message
+          : "Competency records could not be loaded.",
+      );
+    });
   }, [persistence]);
   useEffect(() => {
     if (statusMessage) statusRef.current?.focus();
-  }, [statusMessage]);
+  }, [statusMessage, statusRevision]);
   const def = COMPETENCY_RULES.find((x) => x.slug === slug)!;
   const computed = computeCompetencies(evidence, reviews, journals, tasks);
   function resetEvidence() {
@@ -108,9 +119,9 @@ export default function CompetenciesView({
       });
       await refresh();
       resetEvidence();
-      setStatusMessage("Saved evidence; status recalculated.");
+      announce("Saved evidence; status recalculated.");
     } catch (e) {
-      setStatusMessage(
+      announce(
         e instanceof Error ? e.message : "Evidence could not be saved.",
       );
     }
@@ -133,9 +144,9 @@ export default function CompetenciesView({
       setReviewEvidence("");
       setReviewer("");
       setFeedback("");
-      setStatusMessage("Review saved.");
+      announce("Review saved.");
     } catch (e) {
-      setStatusMessage(
+      announce(
         e instanceof Error ? e.message : "Review could not be saved.",
       );
     }
@@ -214,6 +225,7 @@ export default function CompetenciesView({
                     <button
                       type="button"
                       className="secondary"
+                      aria-label={`Edit evidence: ${ev.title}`}
                       onClick={() => {
                         setEditId(ev.id);
                         setSlug(ev.competencySlug);
@@ -231,6 +243,7 @@ export default function CompetenciesView({
                     <button
                       type="button"
                       className="danger"
+                      aria-label={`Delete evidence: ${ev.title}`}
                       onClick={() => {
                         if (
                           confirm(
@@ -248,6 +261,7 @@ export default function CompetenciesView({
                     <button
                       type="button"
                       className="secondary"
+                      aria-label={`Permanently delete evidence: ${ev.title} and its reviews`}
                       onClick={() => {
                         if (
                           confirm(
@@ -280,6 +294,7 @@ export default function CompetenciesView({
                         <button
                           type="button"
                           className="secondary"
+                          aria-label={`Edit review by ${r.reviewerLabel} for ${ev.title}`}
                           onClick={() => {
                             setReviewEvidence(ev.id);
                             setReviewId(r.id);
@@ -294,6 +309,7 @@ export default function CompetenciesView({
                         <button
                           type="button"
                           className="danger"
+                          aria-label={`Delete review by ${r.reviewerLabel} for ${ev.title}`}
                           onClick={() => {
                             if (confirm("Soft-delete review?"))
                               void runAction(
@@ -307,6 +323,7 @@ export default function CompetenciesView({
                         <button
                           type="button"
                           className="secondary"
+                          aria-label={`Permanently delete review by ${r.reviewerLabel} for ${ev.title}`}
                           onClick={() => {
                             if (confirm("Permanently delete review?"))
                               void runAction(
@@ -536,6 +553,7 @@ export default function CompetenciesView({
               <button
                 type="button"
                 className="secondary"
+                aria-label={`Restore evidence: ${item.title}`}
                 onClick={() =>
                   void runAction(
                     () => persistence.evidence.restore(item.id),
@@ -548,6 +566,7 @@ export default function CompetenciesView({
               <button
                 type="button"
                 className="danger"
+                aria-label={`Permanently delete evidence: ${item.title} and its reviews`}
                 onClick={() => {
                   if (
                     confirm(
@@ -574,6 +593,7 @@ export default function CompetenciesView({
               <button
                 type="button"
                 className="secondary"
+                aria-label={`Restore review by ${item.reviewerLabel}`}
                 disabled={deletedEvidence.some((e) => e.id === item.evidenceId)}
                 onClick={() =>
                   void runAction(
@@ -587,6 +607,7 @@ export default function CompetenciesView({
               <button
                 type="button"
                 className="danger"
+                aria-label={`Permanently delete review by ${item.reviewerLabel}`}
                 onClick={() => {
                   if (
                     confirm(
