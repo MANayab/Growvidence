@@ -1,7 +1,7 @@
 # Growvidence roadmap
 
-**Last updated:** 2026-11-25  
-**Current state:** Phase 1, Slice 1, Slice 2 and Slice 3 (journal and AI-use disclosure) are merged and available in the browser-local workspace. Competency tracking, evidence review, backup/export/import and dashboard remain planned.
+**Last updated:** 2026-11-30  
+**Current state:** Slices 1–3 are merged and available in the browser-local workspace. Slice 4 competency/evidence implementation is under review in Draft PR #16; it is not merged or deployed. Backup/export/import and dashboard remain future scope.
 
 ## Completed
 
@@ -111,7 +111,7 @@ Update this roadmap only through focused pull requests. The maintainer reviews a
 | 5 | Import modes | Accepted: preview, then “Replace everything” or “Merge (newer updatedAt wins)”; atomic application. Per-record choices deferred. |
 | 6 | Backup reminders | Accepted: dismissible reminder 30 days after last successful export, plus first-export prompt after meaningful data accumulates. |
 | 7 | Evidence URLs | Accepted: HTTP/HTTPS only; reject other schemes; external links use rel="noopener noreferrer"; never fetch, preview or embed. |
-| 8 | Reviews | Accepted: reviewerType is self or external; clearly distinguish in UI. Proposed Consistent corroboration weight: external 2, self 1. |
+| 8 | Reviews | Accepted: reviewerType is self or external; distinguish learner-entered labels. Slice 4 trust correction: labels are unauthenticated and reviews do not affect computed status. |
 | 9 | CSV | Accepted: task-centric convenience export; neutralize cells beginning with =, +, - or @; unit tests required. JSON is full backup. |
 | 10 | PWA | Accepted: defer until after Slice 7; separate explicit approval required. |
 | 11 | Bundle/charts | Accepted: 200 KiB gzip for all JavaScript loaded by the initial workspace, including React runtime, Astro renderer, island and shared assets; hand-built SVG or lazy-loaded charts; bundle-size check required. |
@@ -122,22 +122,10 @@ Update this roadmap only through focused pull requests. The maintainer reviews a
 
 - **Demonstrated (NEEDS APPROVAL):** every mandatory criterion has at least one independent artifact.
 - **Consistent (NEEDS APPROVAL):** the demonstration is repeated in a different task or context.
-- Proposed Consistent corroboration: external review weight 2, self review weight 1. Reviews cannot replace the required independent artifact or repeated demonstration.
+- Historical review-weight proposal superseded: reviewer labels are self-reported and reviews do not elevate competency status.
 
-## Slice 4 — competency/evidence implementation (Draft PR)
-Competency/evidence engine and v5 migration are being implemented for review. Criteria and assessment defaults remain **NEEDS APPROVAL**. No merge or release yet. Privacy policy proposal is separate; live page remains untouched.
+## Slice 4 — competency/evidence implementation (Draft PR #16)
 
+The feature branch contains competency rules and derived statuses, IndexedDB v5 evidence/review stores, active-reference validation, deleted-record recovery, restore guards, and permanent evidence deletion with review cascade. Computation excludes future-dated/invalid evidence and evidence whose linked journal/task is missing or deleted. Consistency requires qualifying evidence at least 14 calendar days later in a distinct task or context. Reviewer type/label are learner-entered and unauthenticated; reviews do not affect status. Rubric criteria and thresholds remain **NEEDS APPROVAL**. The live `/privacy/` page is unchanged; privacy wording is a proposal only.
 
-## Slice 4 finishing work — 2026-11-27 (draft branch)
-
-The competency integrity follow-up is in progress. A focused code update excludes future-dated evidence from qualification, requires chronological repeat evidence at least 14 days later with a distinct task/context, and prevents self-entered review labels (including "external") from independently elevating Consistent. Added domain tests cover the 13-day boundary and future-dated evidence/repeats, and updated the external-review test expectation. These changes are not yet locally tested or formatter-verified.
-
-**Remaining Slice 4 work:** repository/domain cross-record validation (evidence ↔ journals/tasks and reviews ↔ evidence), deleted-records archive and restore/permanent deletion UI with evidence-review cascade, accessibility and focus behavior, repository CRUD/transaction tests, and complete documentation alignment. Do not mark Slice 4 complete until these items and exact-head CI are verified.
-
-
-### Latest implementation update — 2026-11-27
-The draft now contains active-record relationship checks for evidence and reviews, restore validation, deleted evidence/review archive controls, and regression tests for repository lifecycle and invalid references. These are implementation updates, not verified acceptance: local checks and CI on the final branch head are still required. Accessibility work remains partially done (status feedback is focusable/focused after updates); manual keyboard, screen-reader, reduced-motion and narrow viewport checks are still outstanding.
-
-
-### Linked-record computation safeguard — 2026-11-27
-The domain computation now also excludes evidence with missing or soft-deleted linked journal/task records from both qualifying evidence and progress counts. Regression test added. Awaiting local format/tests/build and exact-head CI.
+Local verification previously passed on commit `6a95294` (64/64 tests, Astro diagnostics, lint, formatting, build, generated-site verification and 107.06 KiB gzip bundle). Exact-head CI passed on `d4543c6`. A local-calendar-date regression fix and test were subsequently added; verification of the new head is pending. Manual keyboard, screen-reader, reduced-motion and narrow-viewport validation remains outstanding and must be recorded before calling this slice merge-ready.
