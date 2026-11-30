@@ -78,6 +78,24 @@ const tasks: Task[] = [
 ].map(activeTask);
 
 describe("competency computation", () => {
+  it("uses the local calendar date across a UTC date boundary", () => {
+    const previousTimezone = process.env.TZ;
+    process.env.TZ = "Asia/Kolkata";
+    try {
+      const evidence = [make("local-today", "IC-1", "2026-11-28", null)];
+      const result = computeCompetencies(
+        evidence,
+        reviews,
+        [],
+        tasks,
+        new Date("2026-11-27T19:30:00.000Z"),
+      )[0];
+      expect(result.criteria[0].satisfied).toBe(true);
+    } finally {
+      if (previousTimezone === undefined) delete process.env.TZ;
+      else process.env.TZ = previousTimezone;
+    }
+  });
   it("task completion does not create evidence", () =>
     expect(
       computeCompetencies([], reviews, [], tasks).find(
