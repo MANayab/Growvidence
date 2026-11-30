@@ -39,10 +39,10 @@ All notable changes to Growvidence will be documented here. This project follows
 - Remove competency elevation based on self-entered external-review labels.
 - Validate evidence criterion and active journal/task links; validate review-to-active-evidence relationships.
 - Add restore operations and deleted evidence/review recovery UI; permanent evidence deletion cascades to reviews.
-- Add domain and repository regression tests for integrity, relationship validation, recovery and deletion lifecycle. PR #16 remains Draft pending final-head verification and manual accessibility review.
+- Add domain and repository regression tests for integrity, relationship validation, recovery and deletion lifecycle. PR #16 remains Draft pending manual accessibility review.
 
 
 - Follow-up: added evidence restore validation against linked journal/task records; recovery archive controls for soft-deleted evidence and reviews; review restore guard; focusable status feedback and reviewer-authentication disclosure.
 
 
-- Slice 4 draft: exclude evidence from competency progress when a linked journal/task record is missing or soft-deleted; recovery-action failures surface through the shared status message. Local-calendar date comparison now uses the browser's local date and has a regression test. Latest-head CI verification is pending.
+- Slice 4 draft: exclude evidence from competency progress when a linked journal/task record is missing or soft-deleted; recovery-action failures surface through the shared status message. Local-calendar date comparison now uses the browser's local date and has a regression test. Exact-head CI passed on `1376b394` (run 46438536487). Manual accessibility review remains outstanding.
