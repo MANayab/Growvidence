@@ -45,4 +45,4 @@ All notable changes to Growvidence will be documented here. This project follows
 - Follow-up: added evidence restore validation against linked journal/task records; recovery archive controls for soft-deleted evidence and reviews; review restore guard; focusable status feedback and reviewer-authentication disclosure.
 
 
-- Slice 4 draft: exclude evidence from competency progress when a linked journal/task record is missing or soft-deleted; recovery-action failures surface through the shared status message. Local-calendar date comparison now uses the browser's local date and has a regression test. Exact-head CI passed on `1376b394` (run 46438536487). Manual accessibility review remains outstanding.
+- Slice 4 draft: exclude evidence from competency progress when a linked journal/task record is missing or soft-deleted; recovery-action failures surface through the shared status message. Local-calendar date comparison now uses the browser's local date and has a regression test. Exact-head CI passed on `a44f071` (run 46439252932), including the rubric-approval gate. Manual accessibility review remains outstanding.
