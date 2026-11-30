@@ -1,6 +1,6 @@
 # Growvidence testing plan and implementation slices
 
-- **Status:** Slice 1 and Slice 2 (PR #12) are merged. Slice 3 Journal implementation and tests are on `feat/slice-3-journal-ai-disclosure` and not yet merged. Slice 2 CI passed on exact head `d307712d63e8d6c6b96a912ea893ae4e2f2fdb58` (runs 45498961099 push and 45498975171 PR); 37 tests, Astro diagnostics, lint, formatting, build, verify-build and bundle gate. Bundle was 99.39 KiB gzip (+3.88 KiB versus Slice 1). Playwright remains deferred to Slice 7.
+- **Status:** Slices 1–3 are merged. Slice 4 competency/evidence implementation and IndexedDB v5 migration are in Draft PR #16, not merged or deployed. Local checks passed on commit `6a95294` (64/64 tests, diagnostics, lint, formatting, build, verify-build and bundle gate); exact-head CI passed on `d4543c6`. A local-calendar-date fix and regression test were added after that CI run, so latest-head CI remains required. Playwright and full browser accessibility review remain in Slice 7; manual Slice 4 keyboard/screen-reader/reduced-motion/responsive checks are still required.
 - **Release posture:** Phase 2 design decisions were accepted on 2026-11-21. One slice PR is active at a time; stop after this PR for maintainer review.
 
 ## Test strategy
@@ -124,7 +124,7 @@ A slice is not ready for review until:
 | 5 | Import modes | Accepted: preview, then “Replace everything” or “Merge (newer updatedAt wins)”; atomic application. Per-record choices deferred. |
 | 6 | Backup reminders | Accepted: dismissible reminder 30 days after last successful export, plus first-export prompt after meaningful data accumulates. |
 | 7 | Evidence URLs | Accepted: HTTP/HTTPS only; reject other schemes; external links use rel="noopener noreferrer"; never fetch, preview or embed. |
-| 8 | Reviews | Accepted: reviewerType is self or external; clearly distinguish in UI. Proposed Consistent corroboration weight: external 2, self 1. |
+| 8 | Reviews | Accepted: reviewerType is self or external; distinguish learner-entered labels. Slice 4 trust correction: labels are unauthenticated and reviews do not affect computed status. |
 | 9 | CSV | Accepted: task-centric convenience export; neutralize cells beginning with =, +, - or @; unit tests required. JSON is full backup. |
 | 10 | PWA | Accepted: defer until after Slice 7; separate explicit approval required. |
 | 11 | Bundle/charts | Accepted: 200 KiB gzip for all JavaScript loaded by the initial workspace, including React runtime, Astro renderer, island and shared assets; hand-built SVG or lazy-loaded charts; bundle-size check required. |
@@ -134,7 +134,7 @@ A slice is not ready for review until:
 
 - **Demonstrated (NEEDS APPROVAL):** every mandatory criterion has at least one independent artifact.
 - **Consistent (NEEDS APPROVAL):** the demonstration is repeated in a different task or context.
-- Proposed Consistent corroboration: external review weight 2, self review weight 1. Reviews cannot replace the required independent artifact or repeated demonstration.
+- Historical review-weight proposal superseded: reviewer labels are self-reported and reviews do not elevate competency status.
 
 ### Additional required tests
 
@@ -147,9 +147,9 @@ A slice is not ready for review until:
 - Storage error mapping covers quota exhaustion, unavailable storage and unexpected database closure; blocked-upgrade and migration-failure messages must not imply data was deleted.
 
 ## Slice 4 competency tests (draft)
-- Domain: task independence, unknown/not_recorded for unassisted, soft-deleted evidence, same-day repeat, 14-day boundary, external vs self review, stale hint.
+- Domain: task independence, unknown/not_recorded for unassisted, soft-deleted and future-dated evidence, local-calendar date boundary, same-day repeat, 13/14-day boundary, distinct task/context repeat, self-reported review labels not affecting status, stale hint.
 - Migration v4-to-v5: verify preservation of settings, tracks, tasks and journal entries; forced abort must retain v4 and avoid unhandled rejection.
-- Manual browser: link evidence, associate criteria/journal/task, check unknown/not_recorded exclusion, external review and 14-day repeat, delete and verify recalculation; keyboard-only, screen-reader, focus and reduced-motion checks.
+- Manual browser: link evidence, associate criteria/journal/task, check unknown/not_recorded exclusion, verify self/external labels are disclosed as unauthenticated and do not affect status, verify 14-day repeat, delete/restore/permanent-delete and status recalculation; keyboard-only, screen-reader, focus, reduced-motion and narrow-viewport checks.
 
 
 ## Slice 4 integrity/recovery regression additions — 2026-11-27
@@ -157,9 +157,9 @@ A slice is not ready for review until:
 - Repeat evidence must be chronologically later by at least 14 days and distinct by task/context; 13-day and future-date tests are included.
 - Self-entered external reviewer labels do not independently elevate competency status.
 - Persistence tests added for evidence and review reference validation, soft-delete/restore, review restoration guard, and permanent evidence deletion cascading reviews.
-- Still required: run tests locally, add/verify all repository integration cases, and perform keyboard/focus/screen-reader/reduced-motion/responsive manual checks. Automated coverage is not proof of accessibility.
+- Repository tests and automated checks have passed on earlier branch heads; rerun them on the latest head after the local-calendar-date fix. Manual keyboard/focus/screen-reader/reduced-motion/responsive checks remain outstanding. Automated coverage is not proof of accessibility.
 
 
 ### Follow-up integrity case — 2026-11-27
 - Added a domain regression case proving evidence linked to deleted journal/task records does not qualify or contribute to In progress status.
-- Confirm final branch-head formatting, domain tests, persistence tests, full checks/build/size gates and manual accessibility review after maintainer-local formatting.
+- Confirm final branch-head formatting, domain tests, persistence tests, full checks/build/size gates and manual accessibility review before merge.
