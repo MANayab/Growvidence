@@ -251,7 +251,7 @@ export default function CompetenciesView({
                       onClick={() => {
                         if (
                           confirm(
-                            "Permanently delete this evidence and its reviews?",
+                            "Permanently delete this evidence and its reviews? This cannot be undone.",
                           )
                         )
                           void runAction(
@@ -551,7 +551,7 @@ export default function CompetenciesView({
                 onClick={() => {
                   if (
                     confirm(
-                      "Permanently delete this evidence and all associated reviews? This cannot be undone.",
+                      "Permanently delete this evidence and its reviews? This cannot be undone.",
                     )
                   )
                     void runAction(
