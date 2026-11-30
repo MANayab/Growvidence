@@ -225,7 +225,6 @@ export default function CompetenciesView({
                     <button
                       type="button"
                       className="secondary"
-                      aria-label={`Edit evidence: ${ev.title}`}
                       onClick={() => {
                         setEditId(ev.id);
                         setSlug(ev.competencySlug);
@@ -243,7 +242,6 @@ export default function CompetenciesView({
                     <button
                       type="button"
                       className="danger"
-                      aria-label={`Delete evidence: ${ev.title}`}
                       onClick={() => {
                         if (
                           confirm(
@@ -261,7 +259,6 @@ export default function CompetenciesView({
                     <button
                       type="button"
                       className="secondary"
-                      aria-label={`Delete evidence and reviews: ${ev.title}`}
                       onClick={() => {
                         if (
                           confirm(
@@ -294,7 +291,6 @@ export default function CompetenciesView({
                         <button
                           type="button"
                           className="secondary"
-                          aria-label={`Edit review: ${r.reviewerLabel}`}
                           onClick={() => {
                             setReviewEvidence(ev.id);
                             setReviewId(r.id);
@@ -309,7 +305,6 @@ export default function CompetenciesView({
                         <button
                           type="button"
                           className="danger"
-                          aria-label={`Delete review: ${r.reviewerLabel}`}
                           onClick={() => {
                             if (confirm("Soft-delete review?"))
                               void runAction(
@@ -323,7 +318,6 @@ export default function CompetenciesView({
                         <button
                           type="button"
                           className="secondary"
-                          aria-label="Permanently delete review"
                           onClick={() => {
                             if (confirm("Permanently delete review?"))
                               void runAction(
@@ -553,7 +547,6 @@ export default function CompetenciesView({
               <button
                 type="button"
                 className="secondary"
-                aria-label={`Restore evidence: ${item.title}`}
                 onClick={() =>
                   void runAction(
                     () => persistence.evidence.restore(item.id),
@@ -566,7 +559,6 @@ export default function CompetenciesView({
               <button
                 type="button"
                 className="danger"
-                aria-label={`Delete evidence and reviews: ${item.title}`}
                 onClick={() => {
                   if (
                     confirm(
@@ -593,7 +585,6 @@ export default function CompetenciesView({
               <button
                 type="button"
                 className="secondary"
-                aria-label={`Restore review: ${item.reviewerLabel}`}
                 disabled={deletedEvidence.some((e) => e.id === item.evidenceId)}
                 onClick={() =>
                   void runAction(
@@ -607,7 +598,6 @@ export default function CompetenciesView({
               <button
                 type="button"
                 className="danger"
-                aria-label={`Permanently delete review: ${item.reviewerLabel}`}
                 onClick={() => {
                   if (
                     confirm(
