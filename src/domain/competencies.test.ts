@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { computeCompetencies } from "./competencies";
+import { COMPETENCY_RULES } from "./competencyRules";
 import type {
   Evidence,
   JournalEntry,
@@ -64,6 +65,19 @@ const activeTask = (id: string): Task => ({
   actualMinutes: null,
   tags: [],
 });
+
+function withApprovedIndependentCoding<T>(callback: () => T): T {
+  const rule = COMPETENCY_RULES.find(
+    (item) => item.slug === "independent_coding",
+  )!;
+  const previous = rule.approvalStatus;
+  rule.approvalStatus = "approved";
+  try {
+    return callback();
+  } finally {
+    rule.approvalStatus = previous;
+  }
+}
 
 const reviews: Review[] = [];
 const tasks: Task[] = [
@@ -168,6 +182,11 @@ describe("competency computation", () => {
     expect(computeCompetencies(e, reviews, js, tasks)[0].status).toBe(
       "Needs approval",
     );
+    withApprovedIndependentCoding(() => {
+      expect(computeCompetencies(e, reviews, js, tasks)[0].status).toBe(
+        "Consistent",
+      );
+    });
   });
   it("13-day repeat remains unapproved until rubric approval", () => {
     const js = [
@@ -200,6 +219,17 @@ describe("competency computation", () => {
       new Date("2026-11-20T12:00:00Z"),
     )[0];
     expect(result.status).toBe("Needs approval");
+    withApprovedIndependentCoding(() => {
+      expect(
+        computeCompetencies(
+          e,
+          reviews,
+          js,
+          tasks,
+          new Date("2026-11-20T12:00:00Z"),
+        )[0].status,
+      ).toBe("Demonstrated");
+    });
   });
   it("same-day repeat remains unapproved until rubric approval", () => {
     const journals = [
@@ -227,6 +257,11 @@ describe("competency computation", () => {
     expect(
       computeCompetencies(evidence, reviews, journals, tasks)[0].status,
     ).toBe("Needs approval");
+    withApprovedIndependentCoding(() => {
+      expect(
+        computeCompetencies(evidence, reviews, journals, tasks)[0].status,
+      ).toBe("Demonstrated");
+    });
   });
   it("self and externally labelled confirm reviews do not elevate status", () => {
     const e = [
@@ -261,6 +296,19 @@ describe("competency computation", () => {
       computeCompetencies(e, [{ ...r, reviewerType: "external" }], j, tasks)[0]
         .status,
     ).toBe("Needs approval");
+    withApprovedIndependentCoding(() => {
+      expect(computeCompetencies(e, [r], j, tasks)[0].status).toBe(
+        "Demonstrated",
+      );
+      expect(
+        computeCompetencies(
+          e,
+          [{ ...r, reviewerType: "external" }],
+          j,
+          tasks,
+        )[0].status,
+      ).toBe("Demonstrated");
+    });
   });
   it("future-dated evidence cannot satisfy a criterion or repeat consistency", () => {
     const e = [
