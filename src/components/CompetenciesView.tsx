@@ -50,12 +50,7 @@ export default function CompetenciesView({
     [reviewer, setReviewer] = useState(""),
     [feedback, setFeedback] = useState(""),
     [outcome, setOutcome] = useState<Review["outcome"]>("confirm"),
-    [statusMessage, setStatusMessage] = useState(""),
-    [statusRevision, setStatusRevision] = useState(0);
-  function announce(message: string) {
-    setStatusMessage(message);
-    setStatusRevision((revision) => revision + 1);
-  }
+    [statusMessage, setStatusMessage] = useState("");
   async function refresh() {
     const [e, r] = await Promise.all([
       persistence.evidence.list({ includeDeleted: true }),
@@ -70,9 +65,9 @@ export default function CompetenciesView({
     try {
       await action();
       await refresh();
-      announce(success);
+      setStatusMessage(success);
     } catch (error) {
-      announce(
+      setStatusMessage(
         error instanceof Error
           ? error.message
           : "Action could not be completed.",
@@ -80,17 +75,11 @@ export default function CompetenciesView({
     }
   }
   useEffect(() => {
-    void refresh().catch((error: unknown) => {
-      announce(
-        error instanceof Error
-          ? error.message
-          : "Competency records could not be loaded.",
-      );
-    });
+    void refresh();
   }, [persistence]);
   useEffect(() => {
     if (statusMessage) statusRef.current?.focus();
-  }, [statusMessage, statusRevision]);
+  }, [statusMessage]);
   const def = COMPETENCY_RULES.find((x) => x.slug === slug)!;
   const computed = computeCompetencies(evidence, reviews, journals, tasks);
   function resetEvidence() {
@@ -119,9 +108,9 @@ export default function CompetenciesView({
       });
       await refresh();
       resetEvidence();
-      announce("Saved evidence; status recalculated.");
+      setStatusMessage("Saved evidence; status recalculated.");
     } catch (e) {
-      announce(
+      setStatusMessage(
         e instanceof Error ? e.message : "Evidence could not be saved.",
       );
     }
@@ -144,9 +133,9 @@ export default function CompetenciesView({
       setReviewEvidence("");
       setReviewer("");
       setFeedback("");
-      announce("Review saved.");
+      setStatusMessage("Review saved.");
     } catch (e) {
-      announce(
+      setStatusMessage(
         e instanceof Error ? e.message : "Review could not be saved.",
       );
     }
