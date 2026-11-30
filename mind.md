@@ -73,9 +73,9 @@ Evidence: concise explanation, executable example, test/trace and a failure-case
 
 **NEEDS APPROVAL — Consistent:** the demonstration is repeated in a different task or context.
 
-Proposed Consistent corroboration weights: external review = 2; self review = 1. Reviews cannot replace the independent artifact or repeat demonstration. Evidence must disclose AI assistance; AI-assisted work cannot alone prove independent implementation.
+Historical review-weight proposal superseded by the Slice 4 trust-model correction: reviewer type and label are learner-entered and unauthenticated; reviews do not elevate competency status. Evidence must disclose AI assistance; AI-assisted work cannot alone prove independent implementation.
 
-Use “Not assessed”, “Emerging”, “Developing”, “Demonstrated”, “Consistent” and “Needs more evidence”. Demonstrated and Consistent remain NEEDS APPROVAL. Keep rationale and missing criteria visible. Do not produce a single opaque score or infer mastery from task counts, streaks, time spent or AI confidence.
+The earlier status vocabulary (“Not assessed”, “Emerging”, “Developing”, “Needs more evidence”) is a historical proposal and is superseded in the Slice 4 implementation by “Not started”, “In progress”, “Demonstrated” and “Consistent”. Demonstrated and Consistent remain NEEDS APPROVAL. Keep rationale and missing criteria visible. Do not produce a single opaque score or infer mastery from task counts, streaks, time spent or AI confidence.
 
 ## Evidence record
 Capture attempted work, understanding, AI-use disclosure, independent implementation, artifact/test/reviewer evidence, linked criteria and remaining uncertainty. Every journal/evidence record must disclose AI assistance as unassisted, assisted, partially assisted, unknown or not recorded.
@@ -105,7 +105,7 @@ Guaranteed rankings, employment or accreditation; opaque AI mastery scores; mand
 | 5 | Import modes | Accepted: preview, then “Replace everything” or “Merge (newer updatedAt wins)”; atomic application. Per-record choices deferred. |
 | 6 | Backup reminders | Accepted: dismissible reminder 30 days after last successful export, plus first-export prompt after meaningful data accumulates. |
 | 7 | Evidence URLs | Accepted: HTTP/HTTPS only; reject other schemes; external links use rel="noopener noreferrer"; never fetch, preview or embed. |
-| 8 | Reviews | Accepted: reviewerType is self or external; clearly distinguish in UI. Proposed Consistent corroboration weight: external 2, self 1. |
+| 8 | Reviews | Accepted: reviewerType is self or external; clearly distinguish learner-entered labels. Slice 4 correction: reviewer labels are unauthenticated and reviews do not affect computed status. |
 | 9 | CSV | Accepted: task-centric convenience export; neutralize cells beginning with =, +, - or @; unit tests required. JSON is full backup. |
 | 10 | PWA | Accepted: defer until after Slice 7; separate explicit approval required. |
 | 11 | Bundle/charts | Accepted: 200 KiB gzip initial workspace JS excluding Astro-shared assets; hand-built SVG or lazy-loaded charts; bundle-size check required. |
@@ -116,7 +116,7 @@ Guaranteed rankings, employment or accreditation; opaque AI mastery scores; mand
 
 - **Demonstrated (NEEDS APPROVAL):** every mandatory criterion has at least one independent artifact.
 - **Consistent (NEEDS APPROVAL):** the demonstration is repeated in a different task or context.
-- Proposed Consistent corroboration: external review weight 2, self review weight 1. Reviews cannot replace the required independent artifact or repeated demonstration.
+- Historical review-weight proposal superseded: reviews are self-reported and do not elevate competency status.
 
 
 ## Slice 3 journal contract
@@ -125,7 +125,7 @@ Guaranteed rankings, employment or accreditation; opaque AI mastery scores; mand
 - AI disclosure states are assisted, unassisted, partially_assisted, unknown and not_recorded. New/imported entries default to not_recorded; unknown and not_recorded remain separate and are never treated as unassisted.
 
 ## Slice 4 competency defaults — NEEDS APPROVAL
-All six criterion rubrics and assessment thresholds are defaults marked **NEEDS APPROVAL** in this file and `docs/DATA_CONTRACTS.md`. Rules are centralized in `src/domain/competencyRules.ts`. Computed levels: Not started, In progress, Demonstrated, Consistent. Demonstrated requires all mandatory criteria with valid evidence. Consistent requires a repeat in a distinct task/context at least 14 days later or an external confirmation. Self reviews cannot establish Consistent. IC-1 and IC-3 require a linked journal entry explicitly marked unassisted; unknown/not_recorded never qualify. Task completion is irrelevant. Evidence does not expire; show a may-be-stale hint after 180 days.
+All six criterion rubrics and assessment thresholds are defaults marked **NEEDS APPROVAL** in this file and `docs/DATA_CONTRACTS.md`. Rules are centralized in `src/domain/competencyRules.ts`. Computed levels: Not started, In progress, Demonstrated, Consistent. Demonstrated requires all mandatory criteria with valid evidence. Consistent requires qualifying evidence repeated at least 14 calendar days later in a distinct task or context. Reviews, including records labeled external, cannot establish or elevate Consistent. IC-1 and IC-3 require a linked journal entry explicitly marked unassisted; unknown/not_recorded never qualify. Task completion is irrelevant. Evidence does not expire; show a may-be-stale hint after 180 days.
 
 
 ## Slice 4 implementation trust boundary — updated 2026-11-27
