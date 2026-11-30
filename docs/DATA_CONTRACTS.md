@@ -2,7 +2,7 @@
 
 - **Status:** Slices 1–3 are merged. Slice 4 competency/evidence implementation is in Draft PR #16; database v5 adds local evidence and review stores. Backup/import remains future scope.
 - **Runtime validation:** Zod at persistence/domain boundaries for track/task/journal records.
-- **Persistence:** IndexedDB through the typed `idb` adapter in ADR-0006; database schema version 4 in Slice 3.
+- **Persistence:** IndexedDB through the typed `idb` adapter in ADR-0006; schema version 4 is merged with Slice 3, and schema version 5 evidence/review stores are implemented in Draft PR #16.
 - **Contract version:** `1` (proposed export format)
 
 These contracts define the shape and invariants for local learner records. Track, Task and Journal workflows are merged. Slice 4 evidence/review schemas and persistence are implemented on the Draft PR #16 branch and remain unmerged until maintainer review. Backup/import remains proposed. Keep TypeScript types inferred from runtime schemas rather than maintaining duplicate hand-written types.
