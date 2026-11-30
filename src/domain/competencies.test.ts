@@ -279,6 +279,7 @@ describe("competency computation", () => {
     expect(result.status).toBe("Not started");
     expect(result.criteria[0].satisfied).toBe(false);
     expect(result.criteria[0].evidence).toHaveLength(0);
+    expect(result.criteria[0].explanation).toContain("future-dated");
     expect(result.status).not.toBe("Consistent");
   });
   it("soft deleted evidence is ignored and old evidence flagged stale", () => {
