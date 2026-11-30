@@ -1,6 +1,6 @@
 # Learner workspace UX specification
 
-- **Status:** Slice 1 and Slice 2 (tracks/tasks, PR #12) are merged. Slice 3 Journal workflows are implemented on the review branch `feat/slice-3-journal-ai-disclosure`; not yet merged or deployed. Competencies, evidence, data backup/import and dashboard remain proposed.
+- **Status:** Slices 1–3 are merged. Slice 4 competency/evidence workflows are implemented in Draft PR #16 and are not yet merged/deployed. Backup/import and dashboard remain future scope.
 - **Audience:** IT beginners, students, self-taught learners and reviewers.
 - **Product promise:** “Don't just learn. Prove your progress.”
 - **Core rule:** task completion records activity; competency status requires criteria and evidence.
@@ -195,7 +195,7 @@ Use plain, supportive language. Prefer “You have evidence for…” over “Yo
 | 5 | Import modes | Accepted: preview, then “Replace everything” or “Merge (newer updatedAt wins)”; atomic application. Per-record choices deferred. |
 | 6 | Backup reminders | Accepted: dismissible reminder 30 days after last successful export, plus first-export prompt after meaningful data accumulates. |
 | 7 | Evidence URLs | Accepted: HTTP/HTTPS only; reject other schemes; external links use rel="noopener noreferrer"; never fetch, preview or embed. |
-| 8 | Reviews | Accepted: reviewerType is self or external; clearly distinguish in UI. Proposed Consistent corroboration weight: external 2, self 1. |
+| 8 | Reviews | Accepted: reviewerType is self or external; distinguish learner-entered labels in UI. Slice 4 correction: labels are unauthenticated and reviews do not affect computed status. |
 | 9 | CSV | Accepted: task-centric convenience export; neutralize cells beginning with =, +, - or @; unit tests required. JSON is full backup. |
 | 10 | PWA | Accepted: defer until after Slice 7; separate explicit approval required. |
 | 11 | Bundle/charts | Accepted: 200 KiB gzip for all JavaScript loaded by `/app/`, including Astro renderer, React runtime, island and shared/imported chunks; Slice 1 measured 95.51 KiB gzip. Hand-built SVG or lazy-loaded charts; bundle-size check required. |
@@ -205,12 +205,12 @@ Use plain, supportive language. Prefer “You have evidence for…” over “Yo
 
 - **Demonstrated (NEEDS APPROVAL):** every mandatory criterion has at least one independent artifact.
 - **Consistent (NEEDS APPROVAL):** the demonstration is repeated in a different task or context.
-- Proposed Consistent corroboration: external review weight 2, self review weight 1. Reviews cannot replace the required independent artifact or repeated demonstration.
+- Historical review-weight proposal superseded: reviews are self-reported and do not elevate competency status.
 
 ### UX requirements
 
 - Show Demonstrated and Consistent separately; both definitions remain NEEDS APPROVAL.
-- Visually and accessibly distinguish self and external reviews without relying on color alone. Explain proposed weights (external 2, self 1); reviews never replace artifacts or repeated demonstrations.
+- Visually and accessibly distinguish the learner-entered self/external label without relying on color alone. State that the label is not authenticated and reviews do not influence competency status.
 - Reject import files above 10 MiB before parsing. Preview the effects of exactly two modes: “Replace everything” and “Merge (newer updatedAt wins)”. Merge adds new IDs, replaces matching records only when imported `updatedAt` is newer, and retains local records on equal or older imported timestamps. Per-record choices are deferred. Apply the selected mode atomically.
 - Evidence URLs accept HTTP/HTTPS only. Reject javascript:, data: and other schemes. External links use rel="noopener noreferrer"; never fetch, preview or embed.
 - Provide soft delete, per-record “Permanently delete” and “Delete all local data”. State clearly: **Soft-deleted items remain in JSON backups until permanently deleted.**
