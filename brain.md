@@ -165,3 +165,16 @@ Additional draft commits add repository checks for active evidence references, c
 
 ### Computation integrity addendum — 2026-11-27
 Read-time competency computation also ignores evidence whose optional linked journal/task is unavailable or soft-deleted, preventing stale links from contributing either qualification or progress. Test added; verification pending.
+
+
+## Troubleshooting log — 2026-11-30
+
+### 1. HTTPS colon handling
+- **Reported issue:** An HTTPS-related bug involving the colon in the `https:` scheme.
+- **Evidence/status:** The issue was called out for the debugging log, but the exact failing input, affected code path, root cause, and verified fix are not present in the current handoff. Keep those details unconfirmed until the original failure and repair are documented.
+- **Follow-up:** When available, record a minimal failing example, the exact file/function, the root cause, the repair, and a regression test.
+
+### 2. Missing task fixtures in competency tests
+- **Reported issue:** Competency tests were missing task fixtures required for linked-task scenarios.
+- **Resolution evidence:** Commit `af4b888` is titled `fix: add active task fixtures to competency tests`. The later full local suite passed 64/64 tests, including 11 competency-domain tests, and exact-head CI passed on commit `6a95294`.
+- **Follow-up:** Keep active task fixtures explicit in tests that exercise evidence linked to tasks; include missing, inactive/soft-deleted, and valid active linked-task cases where relevant.
