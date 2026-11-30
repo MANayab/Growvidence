@@ -30,9 +30,15 @@ export type CompetencyAssessment = {
   explanation: string;
 };
 const DAY = 86400000;
+function localDate(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
 const evidenceDate = (e: Evidence, journals: JournalEntry[]) =>
   journals.find((x) => x.id === e.journalEntryId && !x.deletedAt)?.date ??
-  e.createdAt.slice(0, 10);
+  localDate(new Date(e.createdAt));
 const isValidDate = (date: string) =>
   /^\d{4}-\d{2}-\d{2}$/.test(date) &&
   Number.isFinite(Date.parse(date + "T00:00:00Z")) &&
@@ -73,7 +79,9 @@ export function computeCompetencies(
   now = new Date(),
 ): CompetencyAssessment[] {
   void reviews;
-  const today = now.toISOString().slice(0, 10);
+  // Journal dates are local calendar dates; comparing them with a UTC date
+  // would incorrectly reject entries created shortly after local midnight.
+  const today = localDate(now);
   return COMPETENCY_RULES.map((comp) => {
     const criteria = comp.criteria.map((rule) => {
       const good = evidence.filter((e) => {
@@ -144,7 +152,11 @@ export function computeCompetencies(
     const dated = valid.map((e) => evidenceDate(e, journals)).sort();
     const last = dated.at(-1) ?? null;
     const age = last
-      ? Math.floor((now.getTime() - Date.parse(last + "T00:00:00Z")) / DAY)
+      ? Math.floor(
+          (Date.parse(today + "T00:00:00Z") -
+            Date.parse(last + "T00:00:00Z")) /
+            DAY,
+        )
       : 0;
     const stale = !!last && age > STALE_AFTER_DAYS;
     const explanation =
