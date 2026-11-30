@@ -82,7 +82,7 @@ Capture attempted work, understanding, AI-use disclosure, independent implementa
 
 ## Platform constraints
 - GitHub Pages static hosting only in MVP; no server, database, runtime SSR, API routes or account system.
-- Tracks, tasks and journal data are stored locally in IndexedDB. JSON backup/export, import and CSV export are planned, not implemented.
+- Tracks, tasks and journal data are merged and stored locally in IndexedDB. Evidence/review stores are implemented in Draft PR #16 but are not merged. JSON backup/export, import and CSV export are planned, not implemented.
 - Public pages indexable; app pages noindex and excluded from sitemap.
 - PWA/offline is optional future scope; requires explicit approval.
 - Optional future backend for opt-in sync/accounts requires a separate decision.
