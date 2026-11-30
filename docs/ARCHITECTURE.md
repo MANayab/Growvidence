@@ -1,6 +1,6 @@
 # Architecture proposal — static, local-first
 
-**Status:** The public-site foundation and GitHub Pages publishing pipeline are merged, and the public landing page is live at https://manayab.github.io/Growvidence/. Slice 1 is also merged: the static noindex learner app shell, React island and initial IndexedDB persistence foundation exist. Track/task workflows, journal, competency assessment, evidence management and import/export are not yet implemented. This document remains the architecture proposal for those future learner-application slices.
+**Status:** The public-site foundation and GitHub Pages publishing pipeline are merged, and the public landing page is live at https://manayab.github.io/Growvidence/. Slices 1–3 are merged: the static noindex learner app, React workspace, IndexedDB persistence, tracks/tasks and journal/AI-use disclosure are implemented. Slice 4 competency/evidence workflows and IndexedDB v5 migration are in Draft PR #16, not merged or deployed. Backup/import remains future scope.
 
 ## Constraints
 
@@ -86,7 +86,7 @@ Validate imported files, sizes, encodings and relationships. Render learner-auth
 - Competency computation now excludes evidence dated after the supplied/current date from qualifying evidence, including repeat checks.
 - Repeat evidence must be chronologically later by at least 14 days and show a distinct task or context; same-day and reversed chronology cannot count.
 - Locally entered reviewer type/label is not authenticated. Reviews (including records labeled external) no longer independently elevate computed competency to Consistent.
-- These are focused integrity corrections on the draft Slice 4 branch. Repository relationship validation, deleted-record restore UI, complete accessibility and repository integration coverage remain outstanding and must not be assumed implemented. Verification is pending maintainer-local checks.
+- The branch now includes repository relationship validation, deleted-record restore UI, persistence regression coverage and focusable status feedback. Automated checks passed on earlier branch heads; the latest local-calendar-date correction still requires exact-head CI. Manual keyboard, screen-reader, reduced-motion and narrow-viewport validation remains outstanding.
 
 
 ### Superseding status — 2026-11-27
