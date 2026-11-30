@@ -26,7 +26,7 @@ Avoid gamified scores that imply mastery. Streaks, if later included, are option
 
 - Show a clear “Continue learning” action and a short list of in-progress/blocked tasks.
 - Show recently edited journal entries and evidence needing review.
-- Show competency states as “Not assessed”, “Emerging”, “Developing”, “Demonstrated” or “Needs more evidence”; do not derive them from task counts.
+- Show competency states as “Not started”, “In progress”, “Needs approval”, “Demonstrated” or “Consistent”; do not derive them from task counts. Demonstrated and Consistent are unavailable until the rubric is approved.
 - Explain why a competency has its current state and link to its approved criteria/evidence.
 - Display last successful JSON export date and backup reminder state.
 - Provide text summaries and tables for any chart; do not rely on color or chart position alone.
@@ -78,7 +78,7 @@ Avoid gamified scores that imply mastery. Streaks, if later included, are option
 - Evidence links connect an artifact to one or more criteria with a rationale.
 - Reviews record reviewer label/relationship, feedback, outcome and date. Do not require reviewer accounts.
 - Assessment view shows each criterion, linked evidence, missing evidence and review context.
-- “Demonstrated” is available only when criteria are approved and the evidence rules are met; a learner self-assessment alone cannot silently certify competence. The exact threshold is **NEEDS APPROVAL**.
+- When all criteria have qualifying evidence but the rubric is unapproved, show “Needs approval”. “Demonstrated” is available only when criteria are approved and the evidence rules are met; “Consistent” additionally requires the qualifying repeat. A learner self-assessment alone cannot silently certify competence. The exact threshold is **NEEDS APPROVAL**.
 
 ### Data and settings
 
