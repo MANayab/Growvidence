@@ -75,7 +75,7 @@ Evidence: concise explanation, executable example, test/trace and a failure-case
 
 Historical review-weight proposal superseded by the Slice 4 trust-model correction: reviewer type and label are learner-entered and unauthenticated; reviews do not elevate competency status. Evidence must disclose AI assistance; AI-assisted work cannot alone prove independent implementation.
 
-The earlier status vocabulary (“Not assessed”, “Emerging”, “Developing”, “Needs more evidence”) is a historical proposal and is superseded in the Slice 4 implementation by “Not started”, “In progress”, “Demonstrated” and “Consistent”. Demonstrated and Consistent remain NEEDS APPROVAL. Keep rationale and missing criteria visible. Do not produce a single opaque score or infer mastery from task counts, streaks, time spent or AI confidence.
+The earlier status vocabulary (“Not assessed”, “Emerging”, “Developing”, “Needs more evidence”) is a historical proposal and is superseded in the Slice 4 implementation by “Not started”, “In progress”, “Needs approval”, “Demonstrated” and “Consistent”. Demonstrated and Consistent remain unavailable until explicit rubric approval. Keep rationale and missing criteria visible. Do not produce a single opaque score or infer mastery from task counts, streaks, time spent or AI confidence.
 
 ## Evidence record
 Capture attempted work, understanding, AI-use disclosure, independent implementation, artifact/test/reviewer evidence, linked criteria and remaining uncertainty. Every journal/evidence record must disclose AI assistance as unassisted, assisted, partially assisted, unknown or not recorded.
