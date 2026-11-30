@@ -82,7 +82,7 @@ describe("competency computation", () => {
     const previousTimezone = process.env.TZ;
     process.env.TZ = "Asia/Kolkata";
     try {
-      const evidence = [make("local-today", "IC-1", "2026-11-28", null)];
+      const evidence = [make("local-today", "IC-2", "2026-11-28", null)];
       const result = computeCompetencies(
         evidence,
         reviews,
@@ -90,7 +90,7 @@ describe("competency computation", () => {
         tasks,
         new Date("2026-11-27T19:30:00.000Z"),
       )[0];
-      expect(result.criteria[0].satisfied).toBe(true);
+      expect(result.criteria[1].satisfied).toBe(true);
     } finally {
       if (previousTimezone === undefined) {
         delete process.env.TZ;
