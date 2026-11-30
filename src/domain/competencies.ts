@@ -30,6 +30,7 @@ export type CompetencyAssessment = {
   explanation: string;
 };
 const DAY = 86400000;
+const calendarDay = (date: string) => Date.parse(date + "T00:00:00Z") / DAY;
 function localDate(date: Date): string {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -151,13 +152,7 @@ export function computeCompetencies(
         : "Not started";
     const dated = valid.map((e) => evidenceDate(e, journals)).sort();
     const last = dated.at(-1) ?? null;
-    const age = last
-      ? Math.floor(
-          (Date.parse(today + "T00:00:00Z") -
-            Date.parse(last + "T00:00:00Z")) /
-            DAY,
-        )
-      : 0;
+    const age = last ? calendarDay(today) - calendarDay(last) : 0;
     const stale = !!last && age > STALE_AFTER_DAYS;
     const explanation =
       status === "Consistent"
