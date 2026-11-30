@@ -1,6 +1,6 @@
 # Growvidence testing plan and implementation slices
 
-- **Status:** Slices 1–3 are merged. Slice 4 competency/evidence implementation and IndexedDB v5 migration are in Draft PR #16, not merged or deployed. Local checks passed on commit `6a95294` (64/64 tests, diagnostics, lint, formatting, build, verify-build and bundle gate); exact-head CI passed on `d4543c6`. Exact-head CI passed on `1376b394` (run 46438536487), including formatting, unit tests, static build, generated SEO verification and bundle budget. Manual Slice 4 keyboard/screen-reader/reduced-motion/responsive checks remain required. Playwright and full browser accessibility review remain in Slice 7; manual Slice 4 keyboard/screen-reader/reduced-motion/responsive checks are still required.
+- **Status:** Slices 1–3 are merged. Slice 4 competency/evidence implementation and IndexedDB v5 migration are in Draft PR #16, not merged or deployed. Local checks passed on commit `6a95294` (64/64 tests, diagnostics, lint, formatting, build, verify-build and bundle gate). Exact-head CI passed on `a44f071` (run 46439252932), including diagnostics, lint, formatting, unit tests, static build, generated SEO verification and bundle budget. Manual Slice 4 keyboard/screen-reader/reduced-motion/responsive checks remain required; Playwright and full browser accessibility review remain in Slice 7.
 - **Release posture:** Phase 2 design decisions were accepted on 2026-11-21. One slice PR is active at a time; stop after this PR for maintainer review.
 
 ## Test strategy
