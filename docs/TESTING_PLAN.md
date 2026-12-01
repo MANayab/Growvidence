@@ -1,6 +1,6 @@
 # Growvidence testing plan and implementation slices
 
-- **Status:** Slices 1–3 are merged. Slice 4 competency/evidence implementation and IndexedDB v5 migration are in Draft PR #16, not merged or deployed. Local checks passed on commit `6a95294` (64/64 tests, diagnostics, lint, formatting, build, verify-build and bundle gate). Exact-head CI passed on `a44f071` (run 46439252932), including diagnostics, lint, formatting, unit tests, static build, generated SEO verification and bundle budget. Manual Slice 4 keyboard/screen-reader/reduced-motion/responsive checks remain required; Playwright and full browser accessibility review remain in Slice 7.
+- **Status:** Slices 1–3 are merged. Slice 4 competency/evidence implementation and IndexedDB v5 migration are implemented in Draft PR #16, not merged, deployed or released. Earlier local checks passed on `6a95294` (64/64 tests, diagnostics, lint, formatting, build, verify-build and bundle gate); exact-head CI passed on `a44f071` (run 46439252932). The later privacy commit `3f463d0` failed the formatting gate; tests and build were skipped on that exact commit. Manual general-site accessibility checks are recorded below; Competencies evidence/review forms still need a dedicated manual pass. Playwright and full browser accessibility review remain in Slice 7.
 - **Release posture:** Phase 2 design decisions were accepted on 2026-11-21. One slice PR is active at a time; stop after this PR for maintainer review.
 
 ## Test strategy
@@ -163,3 +163,25 @@ A slice is not ready for review until:
 ### Follow-up integrity case — 2026-11-27
 - Added a domain regression case proving evidence linked to deleted journal/task records does not qualify or contribute to In progress status.
 - Confirm final branch-head formatting, domain tests, persistence tests, full checks/build/size gates and manual accessibility review before merge.
+
+
+## Manual accessibility verification — 2026-11-30
+
+This section records maintainer-observed manual checks. These observations are not a WCAG conformance claim, automated axe result or full assistive-technology audit.
+
+### Completed general-site checks
+
+- **Keyboard-only navigation:** Passed. Tab and Shift+Tab traversal, visible focus/order, and Enter/Space operation were checked on the general site navigation and interactive controls.
+- **Windows Narrator:** Passed for the navigation/landmark sample checked. Announcements included the skip-to-content link, primary navigation links, banner/header, main navigation, and portal/privacy navigation. This did not cover every workspace form or dynamic message.
+- **Reduced motion:** Windows Accessibility > Visual effects > Animation effects was disabled. No continuing animation was observed. Browser-level `prefers-reduced-motion` emulation was not independently verified.
+- **Narrow viewport:** Chrome DevTools at 320 × 800 px; no clipped text, overlap, unreadable content or unwanted horizontal scrolling was observed.
+- **200% zoom:** No disappearing/overlapping content or horizontal scrolling was observed.
+
+### Still required for Slice 4
+
+- Manually exercise every Competencies evidence/review form: create, edit, link criteria/journal/task records, validation errors, save failures, status feedback, archive/restore and permanent deletion.
+- Verify keyboard focus order, dialog focus/return behavior and operation of all Competencies controls using keyboard only.
+- Use Narrator to verify accessible names, descriptions, validation feedback and dynamic status announcements for the Competencies forms and evidence/review actions.
+- Repeat responsive and zoom checks on the Competencies views, including evidence/review forms and recovery controls.
+
+Automated coverage and manual coverage are separate: Vitest domain/repository/component tests and fake-indexeddb migration tests exercise logic, validation and persistence boundaries; they do not prove real-browser keyboard behavior, screen-reader announcements, operating-system reduced-motion behavior or responsive usability of every form. Complete the outstanding Competencies manual pass before treating Slice 4 as merge-ready.

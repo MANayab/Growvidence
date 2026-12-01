@@ -73,7 +73,7 @@ Evidence: concise explanation, executable example, test/trace and a failure-case
 
 **NEEDS APPROVAL — Consistent:** the demonstration is repeated in a different task or context.
 
-Historical review-weight proposal superseded by the Slice 4 trust-model correction: reviewer type and label are learner-entered and unauthenticated; reviews do not elevate competency status. Evidence must disclose AI assistance; AI-assisted work cannot alone prove independent implementation.
+Reviews are supporting, self-reported feedback: reviewer type and label are learner-entered and unauthenticated. They provide context but do not affect computed competency status or count as independent verification. Evidence must disclose AI assistance; AI-assisted work cannot alone prove independent implementation.
 
 The earlier status vocabulary (“Not assessed”, “Emerging”, “Developing”, “Needs more evidence”) is a historical proposal and is superseded in the Slice 4 implementation by “Not started”, “In progress”, “Needs approval”, “Demonstrated” and “Consistent”. Demonstrated and Consistent remain unavailable until explicit rubric approval. Keep rationale and missing criteria visible. Do not produce a single opaque score or infer mastery from task counts, streaks, time spent or AI confidence.
 
@@ -105,10 +105,10 @@ Guaranteed rankings, employment or accreditation; opaque AI mastery scores; mand
 | 5 | Import modes | Accepted: preview, then “Replace everything” or “Merge (newer updatedAt wins)”; atomic application. Per-record choices deferred. |
 | 6 | Backup reminders | Accepted: dismissible reminder 30 days after last successful export, plus first-export prompt after meaningful data accumulates. |
 | 7 | Evidence URLs | Accepted: HTTP/HTTPS only; reject other schemes; external links use rel="noopener noreferrer"; never fetch, preview or embed. |
-| 8 | Reviews | Accepted: reviewerType is self or external; clearly distinguish learner-entered labels. Slice 4 correction: reviewer labels are unauthenticated and reviews do not affect computed status. |
+| 8 | Reviews | Reviews are supporting, self-reported feedback; reviewer type and label are learner-entered and unauthenticated. They provide context but do not affect computed status or establish independent verification. |
 | 9 | CSV | Accepted: task-centric convenience export; neutralize cells beginning with =, +, - or @; unit tests required. JSON is full backup. |
 | 10 | PWA | Accepted: defer until after Slice 7; separate explicit approval required. |
-| 11 | Bundle/charts | Accepted: 200 KiB gzip initial workspace JS excluding Astro-shared assets; hand-built SVG or lazy-loaded charts; bundle-size check required. |
+| 11 | Bundle/charts | Accepted: 200 KiB gzip for all JavaScript loaded by the initial workspace, including the Astro renderer, React runtime, island and shared assets; hand-built SVG or lazy-loaded charts; bundle-size check required. |
 | 12 | Deletion | Per-record soft-delete and permanent-delete are implemented for tracks, tasks and journal. Delete-all is not implemented; no timed purge. |
 | 13 | License strategy | Accepted: MIT; earlier AGPL/open-core proposal considered and rejected for broad adoption and simple permissive licensing. |
 
@@ -116,7 +116,7 @@ Guaranteed rankings, employment or accreditation; opaque AI mastery scores; mand
 
 - **Demonstrated (NEEDS APPROVAL):** every mandatory criterion has at least one independent artifact.
 - **Consistent (NEEDS APPROVAL):** the demonstration is repeated in a different task or context.
-- Historical review-weight proposal superseded: reviews are self-reported and do not elevate competency status.
+- Reviews are supporting, self-reported feedback; reviewer type and label are unauthenticated, and reviews do not affect computed competency status.
 
 
 ## Slice 3 journal contract

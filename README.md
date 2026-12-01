@@ -21,7 +21,7 @@
 <p align="center"><em>Learning becomes more meaningful when practice produces evidence that can be independently reviewed.</em></p>
 
 > [!IMPORTANT]
-> **Current status (25 November 2026):** Tracks, tasks and the learning journal are available in the local browser workspace. Competency tracking and evidence review remain planned.
+> **Current status (1 December 2026):** Tracks, tasks and the learning journal are merged and available in the browser-local workspace. Competency tracking and evidence review are implemented in Draft PR #16 as a preview; they are not yet merged or released.
 
 **Live site:** [https://manayab.github.io/Growvidence/](https://manayab.github.io/Growvidence/) · [Privacy Policy](https://manayab.github.io/Growvidence/privacy/)
 
@@ -86,10 +86,18 @@ No single artifact automatically proves a broad competency. Criteria, context, i
 - Journal deletion lifecycle and IndexedDB v4 migration.
 - Slice 3 is merged and available in the local browser workspace.
 
-### Planned — not implemented
+### Implemented in Slice 4 — Draft PR #16 (preview; not released)
+
+- Six competency areas with 18 criterion definitions; every criterion and rubric remains `NEEDS APPROVAL`.
+- Browser-local evidence and review records in IndexedDB v5, with validation, edit, soft-delete, restore and permanent-delete flows. Permanently deleting evidence also deletes its associated reviews.
+- Evidence qualification excludes invalid/future dates and evidence linked to missing or deleted journal/task records. Consistency requires a chronological repeat at least 14 calendar days later in a distinct task or context.
+- Reviewer type, label and feedback are self-reported supporting context. Reviewer identity is not authenticated and reviews do not change competency status.
+- Complete evidence under the unapproved rubric produces `Needs approval`; it cannot produce `Demonstrated` or `Consistent`.
+- The feature is in Draft PR #16 and is not merged, deployed or released.
+
+### Future scope — not implemented
 
 - Learner dashboard.
-- Competency criteria, evidence records and reviewer feedback.
 - Versioned JSON backup/restore and CSV export.
 - Delete-all-data workflow (per-record deletion is available now).
 - Optional PWA/offline support, subject to scope confirmation.
@@ -397,7 +405,7 @@ No. Authentication and cloud accounts are not implemented and are outside the cu
 
 ### Is the learner workspace ready?
 
-Tracks, tasks and journal are available in the browser-local workspace. Competency tracking and evidence review remain planned.
+Tracks, tasks and journal are merged and available in the browser-local workspace. Competency tracking and evidence review are implemented as a preview in Draft PR #16, but are not yet merged or released.
 
 ### Does checking a task mean I have mastered a skill?
 
@@ -461,13 +469,7 @@ Growvidence is licensed under the [MIT License](LICENSE). See the root LICENSE f
 
 **Trademark note:** “Growvidence” is a working name and has not been cleared. The MIT License grants no trademark rights.
 
-## Slice 4 — competency/evidence engine (Draft)
-The competency engine computes status from qualifying evidence only; while rubrics remain unapproved, complete evidence yields “Needs approval” rather than Demonstrated or Consistent. Reviewer records are self-reported context and do not change status. Status is not stored or derived from task completion. Evidence and reviewer feedback are stored in local IndexedDB. Artifact links accept HTTP/HTTPS and are never fetched or embedded. Rule defaults remain **NEEDS APPROVAL**. The live privacy page is unchanged; see `docs/PRIVACY_UPDATE_PROPOSAL.md`.
+## Slice 4 — competency and evidence preview (Draft PR #16; not released)
+The branch implements six competency areas, 18 criterion definitions, evidence and review records in browser-local IndexedDB v5, computed competency statuses, evidence/review relationship validation, deleted-record recovery and permanent evidence deletion with review cascade. Invalid/future-dated evidence and evidence linked to missing or deleted journal/task records are excluded. Consistency requires qualifying evidence at least 14 calendar days later in a distinct task or context. All criteria and rubric thresholds remain **NEEDS APPROVAL**; complete evidence under the unapproved rubric yields “Needs approval”, never Demonstrated or Consistent. Reviewer type, label and feedback are self-reported supporting context; reviewer identity is not authenticated and reviews do not affect status. Artifact links accept HTTP/HTTPS and are never fetched, previewed or embedded. The privacy page wording was updated in this PR branch. This is not certification or job-readiness assessment. PR #16 remains Draft and the feature is not merged, deployed or released.
 
-
-## Slice 4 (Draft PR #16)
-The draft branch adds local evidence/review records and computed competency statuses. Integrity follow-up excludes future-dated evidence, requires chronological repeats at least 14 days apart in a distinct task/context, and treats all reviewer labels as self-reported (an “external” label is not authenticated). Evidence/review relationship validation and recovery controls are present in the PR branch. Competency rubrics remain **NEEDS APPROVAL**; this feature is not certification or job-readiness assessment. See PR #16 and `docs/PRIVACY_UPDATE_PROPOSAL.md`; the live privacy page has not been edited.
-
-
-### Slice 4 status note
-The competency/evidence workflows are in Draft PR #16 and are not merged or deployed. Relationship validation, deleted-record recovery, review cascade deletion and focusable status feedback are implemented in the branch. Exact-head CI passed on `a44f071` (run 46439252932), including diagnostics, lint, formatting, tests, build, generated SEO verification and bundle budget. Manual keyboard, screen-reader, reduced-motion and narrow-viewport checks remain outstanding. Rubric thresholds remain **NEEDS APPROVAL**; external reviewer labels are self-reported and unauthenticated. See the PR and privacy wording proposal for limitations.
+Manual accessibility checks completed for general site navigation, keyboard navigation, Narrator navigation announcements, reduced-motion setting observation, 320 px viewport and 200% zoom. The Competencies evidence/review forms and their validation/status feedback still require a dedicated manual pass; see `docs/TESTING_PLAN.md`.

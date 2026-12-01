@@ -15,7 +15,7 @@ const required = [
   /<link\b(?=[^>]*\brel="canonical")(?=[^>]*\bhref="https:\/\/manayab\.github\.io\/Growvidence\/")[^>]*>/,
   /"@type":"Organization"/,
   /"@type":"WebSite"/,
-  /Tracks, tasks and journal are available in the browser-local workspace\. Competency tracking is planned\./,
+  /Competency tracking is now available as a preview in Draft PR #16;\s*it is not yet merged or released\./,
   /href="\/Growvidence\/app\/"/,
 ];
 

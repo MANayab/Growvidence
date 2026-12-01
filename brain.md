@@ -1,10 +1,10 @@
 # Growvidence project memory
 
-**Last updated:** 2026-11-25 — Slice 3 merged; license/privacy PR in progress  
-**Current phase:** Legal, license and privacy documentation  
-**Latest verified main:** 8353d82752f99c729de87a8eb700196235c6741a
-**Current branch:** legal/mit-license-privacy
-**Current PR:** legal/mit-license-privacy — license, privacy page and public-site truth updates (draft)
+**Last updated:** 2026-12-01 — Slice 4 documentation and status synchronization  
+**Current phase:** Slice 4 Draft PR #16 review and manual verification follow-up  
+**Latest verified main:** not rechecked in this update
+**Current branch:** feat/slice-4-competencies-evidence
+**Current PR:** [#16 — competency and evidence engine](https://github.com/MANayab/Growvidence/pull/16), Draft; no merge or release authorized
 
 ## Repository and product
 
@@ -34,7 +34,7 @@
 - The public landing page is live.
 - Slice 1 is merged in PR #10 at commit `c93c5e89b67194fcf6c08bca00e0d01c73347660`; merge commit on main: `8e61768fc0db709c7b6db047d0f0dc8035200dee`. It adds the `/app/` shell, React island, hash navigation, theme preference, IndexedDB v2 adapter, settings/minimal tracks repositories and initial persistence tests. Deployment of this merged app shell has not been independently verified in this update.
 - The measured JavaScript loaded by `/app/` is **95.51 KiB gzip of the 200 KiB budget**, including the workspace island, Astro renderer and React runtime. CI bundle-size check passed on the PR #10 head.
-- Track/task management from Slice 2 is merged in PR #12. Slice 3 journal and AI-use disclosure are merged and available in the workspace. Exact-head CI run 45515783505 is green; maintainer reports 46 tests, build/verify-build passed and bundle 102.31 KiB gzip. Competency assessment, evidence manager, backup/import/export and dashboard remain unimplemented.
+- Track/task management from Slice 2 is merged in PR #12. Slice 3 journal and AI-use disclosure are merged and available in the workspace. Slice 4 competency assessment and evidence/review manager are implemented in Draft PR #16 with IndexedDB v5, but are not merged, deployed or released. Backup/import/export and dashboard remain future scope.
 - No authentication, backend, cloud sync, analytics or payments.
 - PWA/offline remains optional future scope and requires explicit confirmation.
 - Sitemap includes the homepage and indexable public pages; `/app/` remains noindex and excluded from sitemap. Do not disallow it in robots.txt.
@@ -111,9 +111,9 @@ PR #8 merged. This follow-up branch starts from main SHA `11dee6e216da49bdee3a6a
 
 PR #8 established the Phase 2 design package and has been merged. Its open-decision review is superseded by the accepted decisions recorded below and in follow-up PR #9.
 
-## Current handoff
+## Previous handoff (historical; superseded 2026-12-01)
 
-PR #13 (Slice 3) and PR #14 (README SVG visuals) are merged. Latest verified `main` is `8353d82752f99c729de87a8eb700196235c6741a`. Current work is the legal/privacy Draft PR on `legal/mit-license-privacy`; do not merge or push to `main`.
+PR #13 (Slice 3) and PR #14 (README SVG visuals) were merged. The legal/privacy work was subsequently incorporated into the Slice 4 feature branch; current handoff is recorded above.
 
 ## Decisions log — 2026-11-21
 
@@ -126,7 +126,7 @@ PR #13 (Slice 3) and PR #14 (README SVG visuals) are merged. Latest verified `ma
 | 5 | Import modes | Accepted: preview, then “Replace everything” or “Merge (newer updatedAt wins)”; atomic application. Per-record choices deferred. |
 | 6 | Backup reminders | Accepted: dismissible reminder 30 days after last successful export, plus first-export prompt after meaningful data accumulates. |
 | 7 | Evidence URLs | Accepted: HTTP/HTTPS only; reject other schemes; external links use rel="noopener noreferrer"; never fetch, preview or embed. |
-| 8 | Reviews | Historical proposal: reviewerType self/external and weighted corroboration. Superseded by Slice 4 trust correction: labels are unauthenticated and reviews do not affect computed status. |
+| 8 | Reviews | Reviews are supporting, self-reported feedback; reviewer type and label are learner-entered and unauthenticated. They provide context but do not affect computed status or establish independent verification. |
 | 9 | CSV | Accepted: task-centric convenience export; neutralize cells beginning with =, +, - or @; unit tests required. JSON is full backup. |
 | 10 | PWA | Accepted: defer until after Slice 7; separate explicit approval required. |
 | 11 | Bundle/charts | Accepted: 200 KiB gzip for all JavaScript loaded by `/app/`, including Astro renderer, React runtime, island and shared/imported chunks; measured Slice 1 total is 95.51 KiB gzip. Hand-built SVG or lazy-loaded charts; bundle-size check required. |
@@ -137,7 +137,7 @@ PR #13 (Slice 3) and PR #14 (README SVG visuals) are merged. Latest verified `ma
 
 - **Demonstrated (NEEDS APPROVAL):** every mandatory criterion has at least one independent artifact.
 - **Consistent (NEEDS APPROVAL):** the demonstration is repeated in a different task or context.
-- Historical review-weight proposal superseded by Slice 4: reviewer labels are self-reported and reviews do not elevate competency status.
+- Reviews are supporting, self-reported feedback; reviewer type and label are unauthenticated and do not affect computed competency status.
 
 
 ## License decision — MIT
@@ -147,8 +147,14 @@ PR #13 (Slice 3) and PR #14 (README SVG visuals) are merged. Latest verified `ma
 - Contributions use inbound = outbound MIT licensing. No DCO or CLA requirement is currently documented.
 - Privacy page work must state only code-audited facts; local browser data is IndexedDB. No accounts, analytics, app-set cookies, uploads or third-party runtime requests were found in the source files reviewed; this was not a full built-output/network audit.
 
-## Slice 4 status (draft branch)
-Competency status is computed from evidence/reviews, not stored and never task-derived. v5 adds evidence/reviews IndexedDB stores. Criteria/defaults remain NEEDS APPROVAL. Privacy page untouched; see docs/PRIVACY_UPDATE_PROPOSAL.md.
+## Current Slice 4 handoff — 2026-12-01
+- PR #16 remains Draft and open on `feat/slice-4-competencies-evidence`. The latest committed privacy update is `3f463d0`; this documentation/status synchronization follows it.
+- Six competency areas and 18 criteria, evidence/review records, IndexedDB v5, validation, restore/recovery and deletion cascade are implemented on the branch. Criteria and rubric thresholds remain NEEDS APPROVAL; complete evidence yields Needs approval. Reviews are supporting self-reported feedback only and never affect computed status.
+- The privacy page was updated in PR #16 to describe local evidence/review storage, external artifact links and deletion behavior. Do not revert it or edit it in this documentation update.
+- The homepage status, `llms.txt`, README, roadmap, changelog and testing plan are being synchronized to describe Slice 4 as a preview in an unmerged/unreleased Draft PR.
+- Manual general-site checks completed: keyboard navigation, Narrator navigation/landmarks sample, reduced-motion setting observation, 320 px viewport and 200% zoom. Competencies evidence/review forms still need manual keyboard, Narrator, validation/status-feedback and recovery-action testing.
+- CI on privacy commit `3f463d0` failed the formatting gate only; unit tests and build were skipped. Do not report tests/build as passing on that exact head. Verify all checks on the latest commit before merge.
+- No sitemap.xml entry change is intended; app route remains excluded and public routes unchanged.
 
 
 ## Slice 4 integrity follow-up — 2026-11-27

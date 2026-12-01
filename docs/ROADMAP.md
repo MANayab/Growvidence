@@ -1,7 +1,7 @@
 # Growvidence roadmap
 
-**Last updated:** 2026-11-30  
-**Current state:** Slices 1–3 are merged and available in the browser-local workspace. Slice 4 competency/evidence implementation is under review in Draft PR #16; it is not merged or deployed. Backup/export/import and dashboard remain future scope.
+**Last updated:** 2026-12-01  
+**Current state:** Slices 1–3 are merged and available in the browser-local workspace. Slice 4 competency/evidence implementation is complete in Draft PR #16 as a preview, but is not merged, deployed or released. Backup/export/import and dashboard remain future scope. Competencies evidence/review forms still need a manual accessibility pass.
 
 ## Completed
 
@@ -24,7 +24,7 @@
 
 ## Current product status
 
-The public landing page and publishing pipeline exist. Slice 1 provides the `/app/` shell and IndexedDB v2 adapter; Slice 2 track/task workflows and v3 task store are merged in PR #12. Slice 3 journal workflows and AI-use disclosure are merged, including the v4 journal store. Competency assessment, evidence manager, backup/import/export and dashboard remain future slices.
+The public landing page and publishing pipeline exist. Slice 1 provides the `/app/` shell and IndexedDB v2 adapter; Slice 2 track/task workflows and v3 task store are merged in PR #12. Slice 3 journal workflows and AI-use disclosure are merged, including the v4 journal store. Slice 4 competency assessment and evidence/review manager are implemented in Draft PR #16 with IndexedDB v5, but are not yet merged, deployed or released. Backup/import/export and dashboard remain future slices.
 
 ## Slice 2 — Tracks and tasks (merged in PR #12)
 
@@ -126,6 +126,6 @@ Update this roadmap only through focused pull requests. The maintainer reviews a
 
 ## Slice 4 — competency/evidence implementation (Draft PR #16)
 
-The feature branch contains competency rules and derived statuses, IndexedDB v5 evidence/review stores, active-reference validation, deleted-record recovery, restore guards, and permanent evidence deletion with review cascade. Computation excludes future-dated/invalid evidence and evidence whose linked journal/task is missing or deleted. Consistency requires qualifying evidence at least 14 calendar days later in a distinct task or context. Reviewer type/label are learner-entered and unauthenticated; reviews do not affect status. Rubric criteria and thresholds remain **NEEDS APPROVAL**; complete evidence under these unapproved rules yields `Needs approval`, never Demonstrated or Consistent. Consistency rules only become eligible after approval. The live `/privacy/` page is unchanged; privacy wording is a proposal only.
+The feature branch contains six competency areas and 18 criterion definitions, computed statuses, IndexedDB v5 evidence/review stores, active-reference validation, deleted-record recovery, restore guards, and permanent evidence deletion with review cascade. Computation excludes future-dated/invalid evidence and evidence whose linked journal/task is missing or deleted. Consistency requires qualifying evidence at least 14 calendar days later in a distinct task or context. Reviewer type, label and feedback are learner-entered, unauthenticated supporting feedback; reviews do not affect status. Rubric criteria and thresholds remain **NEEDS APPROVAL**; complete evidence under these unapproved rules yields `Needs approval`, never Demonstrated or Consistent. The privacy page wording is updated in the PR branch. PR #16 remains Draft and the feature is not merged, deployed or released.
 
-Local verification previously passed on commit `6a95294` (64/64 tests, Astro diagnostics, lint, formatting, build, generated-site verification and 107.06 KiB gzip bundle). Exact-head CI passed on `a44f071` (run 46439252932), including local-calendar-date, future-evidence explanation and unapproved-rubric gating tests. Manual keyboard, screen-reader, reduced-motion and narrow-viewport validation remains outstanding and must be recorded before calling this slice merge-ready.
+Manual accessibility verification has covered general site keyboard navigation, Narrator navigation landmarks/links, reduced-motion setting observation, a 320 px viewport and 200% zoom. The Competencies evidence/review forms, form validation, dynamic status announcements and their complete keyboard/screen-reader interactions still need a dedicated manual pass. The previous exact-head CI result on `a44f071` is historical; the privacy commit `3f463d0` failed the formatting gate, so unit tests and build were skipped on that commit. Verify the latest branch head before merge.
