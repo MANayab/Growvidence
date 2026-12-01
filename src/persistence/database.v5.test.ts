@@ -1,7 +1,7 @@
 import "fake-indexeddb/auto";
 import { openDB } from "idb";
 import { afterEach, describe, expect, it } from "vitest";
-import { openDatabase, type GrowvidenceDB } from "./database";
+import { LATEST_SCHEMA_VERSION, openDatabase, type GrowvidenceDB } from "./database";
 const openHandles: { close(): void }[] = [];
 afterEach(() => openHandles.splice(0).forEach((db) => db.close()));
 async function makeV4(name: string, precreateEvidence = false) {
@@ -49,7 +49,7 @@ describe("v4 to v5 migration", () => {
     old.close();
     const upgraded = await openDatabase({ databaseName: name });
     openHandles.push(upgraded);
-    expect(upgraded.version).toBe(5);
+    expect(upgraded.version).toBe(LATEST_SCHEMA_VERSION);
     expect(await upgraded.get("settings", settings.id)).toEqual(settings);
     expect(await upgraded.get("tracks", track.id)).toEqual(track);
     expect(await upgraded.get("tasks", task.id)).toEqual(task);

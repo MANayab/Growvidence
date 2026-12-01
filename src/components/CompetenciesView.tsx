@@ -148,6 +148,9 @@ export default function CompetenciesView({
       <p className="workspace-eyebrow">Computed, evidence-based</p>
       <h2 id="competencies-title">Competencies</h2>
       <p>
+        Growvidence tracks evidence against a learning rubric; it does not certify professional competency or employment readiness.
+      </p>
+      <p>
         Task completion never changes competency status. Deleting evidence
         recalculates status immediately.
       </p>
@@ -180,9 +183,13 @@ export default function CompetenciesView({
               </h4>
               <p>{c.requirement}</p>
               <p>{c.explanation}</p>
-              {c.evidence.map((ev) => (
+              {[
+                ...c.evidence.map((ev) => ({ ev, excludedReason: null as string | null })),
+                ...c.excludedEvidence.map(({ evidence: ev, reason }) => ({ ev, excludedReason: reason })),
+              ].map(({ ev, excludedReason }) => (
                 <div className="evidence-row" key={ev.id}>
                   <strong>{ev.title}</strong>
+                  {excludedReason && <p>Excluded: {excludedReason}</p>}
                   {ev.description && <p>{ev.description}</p>}
                   {ev.context && <p>Context: {ev.context}</p>}
                   {ev.linkUrl && (
@@ -463,6 +470,7 @@ export default function CompetenciesView({
         <label>
           Reviewer type
           <select
+            aria-describedby="reviewer-authentication-note"
             value={reviewType}
             onChange={(ev) =>
               setReviewType(ev.target.value as "self" | "external")
@@ -472,6 +480,9 @@ export default function CompetenciesView({
             <option value="external">External</option>
           </select>
         </label>
+        <p id="reviewer-authentication-note">
+          Growvidence cannot verify who a reviewer is. Reviewer type and label are entered by you and are not independently authenticated.
+        </p>
         <label>
           Reviewer label
           <input

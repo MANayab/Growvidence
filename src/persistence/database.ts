@@ -6,7 +6,8 @@ import {
 } from "idb";
 
 export const DATABASE_NAME = "growvidence-local";
-export const DATABASE_VERSION = 5;
+export const LATEST_SCHEMA_VERSION = 5;
+export const DATABASE_VERSION = LATEST_SCHEMA_VERSION;
 
 interface MetaRecord {
   key: string;

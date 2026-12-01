@@ -327,7 +327,7 @@ describe("competency computation", () => {
     expect(result.status).toBe("Not started");
     expect(result.criteria[0].satisfied).toBe(false);
     expect(result.criteria[0].evidence).toHaveLength(0);
-    expect(result.criteria[0].explanation).toContain("future-dated");
+    expect(result.criteria[0].excludedEvidence[0].reason).toContain("dated in the future");
     expect(result.status).not.toBe("Consistent");
   });
   it("soft deleted evidence is ignored and old evidence flagged stale", () => {
@@ -379,4 +379,25 @@ describe("competency computation", () => {
     expect(result.criteria[1].satisfied).toBe(false);
     expect(result.status).toBe("Not started");
   });
+  it("retains excluded evidence with a specific, actionable reason", () => {
+    const evidence = [
+      make("future", "IC-2", "2026-12-01", null),
+      { ...make("deleted-journal", "IC-2", "2026-11-01", null, "", null), journalEntryId: "journal-deleted" },
+      make("deleted-task", "IC-2", "2026-11-01", "task-deleted"),
+      { ...make("not-unassisted", "IC-1", "2026-11-01", null, "", null), journalEntryId: "journal-assisted" },
+      make("no-artifact", "IC-2", "2026-11-01", null, "", null),
+    ];
+    const result = computeCompetencies(evidence, reviews, [
+      { ...journal("journal-deleted", "2026-11-01", "unassisted"), deletedAt: "2026-11-02T00:00:00Z" },
+      journal("journal-assisted", "2026-11-01", "assisted"),
+    ], [...tasks, { ...activeTask("task-deleted"), deletedAt: "2026-11-02T00:00:00Z" }], new Date("2026-11-27T12:00:00Z"))[0];
+    const excluded = result.criteria.flatMap((criterion) => criterion.excludedEvidence);
+    const reasonFor = (id: string) => excluded.find((item) => item.evidence.id === id)?.reason;
+    expect(reasonFor("future")).toBe("dated in the future; counts from 2026-12-01");
+    expect(reasonFor("deleted-journal")).toBe("its linked journal entry was deleted or is unavailable");
+    expect(reasonFor("deleted-task")).toBe("its linked task was deleted or is unavailable");
+    expect(reasonFor("not-unassisted")).toBe("linked journal entry is not marked unassisted (required here)");
+    expect(reasonFor("no-artifact")).toBe("no qualifying artifact or journal link");
+  });
+
 });

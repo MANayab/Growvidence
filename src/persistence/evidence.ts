@@ -145,17 +145,22 @@ export class IndexedDbReviewsRepository {
     );
   }
   async restore(id: string): Promise<void> {
-    const item = await this.get(id);
-    if (!item || !item.deletedAt) return;
-    const evidence = await this.database.get("evidence", item.evidenceId);
+    const tx = this.database.transaction(["reviews", "evidence"], "readwrite");
+    void tx.done.catch(() => undefined);
+    const reviewsStore = tx.objectStore("reviews");
+    const item = await reviewsStore.get(id);
+    if (!item || !item.deletedAt) {
+      await tx.done;
+      return;
+    }
+    const evidence = await tx.objectStore("evidence").get(item.evidenceId);
     if (!evidence || evidence.deletedAt) {
+      tx.abort();
       throw new Error("Restore the linked evidence first.");
     }
     const now = new Date().toISOString();
-    await this.database.put(
-      "reviews",
-      ReviewSchema.parse({ ...item, deletedAt: null, updatedAt: now }),
-    );
+    await reviewsStore.put(ReviewSchema.parse({ ...item, deletedAt: null, updatedAt: now }));
+    await tx.done;
   }
   async permanentlyDelete(id: string): Promise<void> {
     await this.database.delete("reviews", id);

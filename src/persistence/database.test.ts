@@ -3,7 +3,7 @@ import "fake-indexeddb/auto";
 import { openDB } from "idb";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { DATABASE_VERSION, openDatabase, type GrowvidenceDB } from "./database";
+import { LATEST_SCHEMA_VERSION, openDatabase, type GrowvidenceDB } from "./database";
 
 const opened: Array<{ close: () => void }> = [];
 let databaseSequence = 0;
@@ -41,7 +41,7 @@ describe("database migrations", () => {
 
     const upgraded = await openDatabase({ databaseName: name });
     opened.push(upgraded);
-    expect(upgraded.version).toBe(DATABASE_VERSION);
+    expect(upgraded.version).toBe(LATEST_SCHEMA_VERSION);
     expect(
       upgraded.transaction("tracks").store.indexNames.contains("by_updatedAt"),
     ).toBe(true);
@@ -71,7 +71,7 @@ describe("database migrations", () => {
     });
     expect(await upgraded.get("meta", "schemaVersion")).toEqual({
       key: "schemaVersion",
-      value: 5,
+      value: LATEST_SCHEMA_VERSION,
     });
   });
 
@@ -89,7 +89,7 @@ describe("database migrations", () => {
 
     const upgraded = await openDatabase({ databaseName: name });
     opened.push(upgraded);
-    expect(upgraded.version).toBe(5);
+    expect(upgraded.version).toBe(LATEST_SCHEMA_VERSION);
     const taskStore = upgraded.transaction("tasks").store;
     expect(taskStore.indexNames.contains("by_trackId")).toBe(true);
     expect(taskStore.indexNames.contains("by_status")).toBe(true);
@@ -106,7 +106,7 @@ describe("database migrations", () => {
       expect(journalStore.indexNames.contains(index)).toBe(true);
     expect(await upgraded.get("meta", "schemaVersion")).toEqual({
       key: "schemaVersion",
-      value: 5,
+      value: LATEST_SCHEMA_VERSION,
     });
   });
 
@@ -168,7 +168,7 @@ describe("database migrations", () => {
 
     const upgraded = await openDatabase({ databaseName: name });
     opened.push(upgraded);
-    expect(upgraded.version).toBe(5);
+    expect(upgraded.version).toBe(LATEST_SCHEMA_VERSION);
     expect(upgraded.objectStoreNames.contains("journalEntries")).toBe(true);
     expect(await upgraded.get("settings", existingSettings.id)).toEqual(
       existingSettings,
@@ -183,7 +183,7 @@ describe("database migrations", () => {
     });
     expect(await upgraded.get("meta", "schemaVersion")).toEqual({
       key: "schemaVersion",
-      value: 5,
+      value: LATEST_SCHEMA_VERSION,
     });
   });
 
