@@ -25,5 +25,23 @@ All notable changes to Growvidence will be documented here. This project follows
 
 ### Known status
 - Version 0.2.0 remains a historical draft milestone. Slice 2 and Slice 3 are merged. The v0.3.0 tag and published GitHub pre-release already exist; this PR does not change either
-- Competency assessment, evidence manager, backup/import/export, dashboard and PWA remain unimplemented.
-- License status in this draft is historical; the MIT license decision is adopted in the current legal/privacy PR.
+- Historical snapshot: at the time of this draft milestone, later competency, evidence and dashboard slices were still pending.
+
+## Unreleased — Slice 4 competency and evidence preview (Draft PR #16; not released)
+
+### Added
+- Implement six competency areas with 18 criterion definitions, criterion-level evidence, computed progress/statuses and the IndexedDB v5 evidence/review stores.
+- Add evidence and review creation, editing, soft deletion, restore, permanent deletion and evidence-to-review deletion cascade, with active-record/criterion relationship validation.
+- Add evidence qualification rules for local calendar dates, future/invalid evidence exclusion, active linked journal/task records, and chronological 14-day repeats in a distinct task or context.
+- Add regression coverage for rubric approval gates, evidence integrity, repository relationships, migration and recovery/deletion behavior.
+
+### Changed
+- Keep all criteria and rubric thresholds `NEEDS APPROVAL`; complete evidence under an unapproved rubric yields `Needs approval`, not Demonstrated or Consistent.
+- Treat reviewer type, label and feedback as learner-entered, unauthenticated supporting feedback. Reviews do not alter computed competency status or establish independent verification.
+- Update the privacy page to describe local evidence/review records, external artifact-link behavior and evidence/review deletion semantics.
+- Remove the stale Planned badge from Competencies in workspace navigation and update public product-status wording to identify the feature as a preview.
+
+### Verification and release status
+- PR #16 remains Draft. Slice 4 is implemented on the PR branch but is not merged, deployed or released.
+- General site keyboard navigation, Narrator navigation landmarks/links, reduced-motion setting observation, 320 px viewport and 200% zoom were manually checked. Competencies evidence/review forms and their validation/status feedback still require a dedicated manual accessibility pass.
+- The privacy commit `3f463d0` failed the formatting gate; unit tests and build were skipped on that exact commit. Recheck CI on the latest PR head before merge.

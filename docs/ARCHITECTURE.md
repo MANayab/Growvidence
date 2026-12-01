@@ -1,6 +1,6 @@
 # Architecture proposal — static, local-first
 
-**Status:** The public-site foundation and GitHub Pages publishing pipeline are merged, and the public landing page is live at https://manayab.github.io/Growvidence/. Slice 1 is also merged: the static noindex learner app shell, React island and initial IndexedDB persistence foundation exist. Track/task workflows, journal, competency assessment, evidence management and import/export are not yet implemented. This document remains the architecture proposal for those future learner-application slices.
+**Status:** The public-site foundation and GitHub Pages publishing pipeline are merged, and the public landing page is live at https://manayab.github.io/Growvidence/. Slices 1–3 are merged: the static noindex learner app, React workspace, IndexedDB persistence, tracks/tasks and journal/AI-use disclosure are implemented. Slice 4 competency/evidence workflows and IndexedDB v5 migration are in Draft PR #16, not merged or deployed. Backup/import remains future scope.
 
 ## Constraints
 
@@ -79,3 +79,19 @@ A separate ADR must assess Supabase or alternatives for account linking, authent
 ## Security and accessibility
 
 Validate imported files, sizes, encodings and relationships. Render learner-authored content safely. Never embed secrets in client assets. No analytics/third-party scripts by default. Target WCAG 2.2 AA with keyboard, focus, labels, semantic structure and reduced motion.
+
+
+## Slice 4 integrity follow-up (2026-11-27)
+
+- Competency computation now excludes evidence dated after the supplied/current date from qualifying evidence, including repeat checks.
+- Repeat evidence must be chronologically later by at least 14 days and show a distinct task or context; same-day and reversed chronology cannot count.
+- Locally entered reviewer type/label is not authenticated. Reviews (including records labeled external) no longer independently elevate computed competency to Consistent.
+- The branch now includes repository relationship validation, deleted-record restore UI, persistence regression coverage and focusable status feedback. Automated checks passed on earlier branch heads; the latest local-calendar-date correction still requires exact-head CI. Manual keyboard, screen-reader, reduced-motion and narrow-viewport validation remains outstanding.
+
+
+### Superseding status — 2026-11-27
+Repository checks have since been added for competency criterion keys, active linked journal/task records, and review links to active evidence. Restore also revalidates evidence links. Deleted evidence/review recovery controls have been added. Exact-head CI passed on `a44f071` (run 46439252932); manual browser accessibility validation remains outstanding.
+
+
+### Linked-record lifecycle guard — 2026-11-27
+Competency calculation must validate optional journal/task references at read-time as well as save/restore time. Evidence with a missing or soft-deleted linked record is excluded from both qualification and partial-progress counts. Regression coverage is included and exact-head CI passed on `a44f071` (run 46439252932).

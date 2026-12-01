@@ -73,16 +73,16 @@ Evidence: concise explanation, executable example, test/trace and a failure-case
 
 **NEEDS APPROVAL — Consistent:** the demonstration is repeated in a different task or context.
 
-Proposed Consistent corroboration weights: external review = 2; self review = 1. Reviews cannot replace the independent artifact or repeat demonstration. Evidence must disclose AI assistance; AI-assisted work cannot alone prove independent implementation.
+Reviews are supporting, self-reported feedback: reviewer type and label are learner-entered and unauthenticated. They provide context but do not affect computed competency status or count as independent verification. Evidence must disclose AI assistance; AI-assisted work cannot alone prove independent implementation.
 
-Use “Not assessed”, “Emerging”, “Developing”, “Demonstrated”, “Consistent” and “Needs more evidence”. Demonstrated and Consistent remain NEEDS APPROVAL. Keep rationale and missing criteria visible. Do not produce a single opaque score or infer mastery from task counts, streaks, time spent or AI confidence.
+The earlier status vocabulary (“Not assessed”, “Emerging”, “Developing”, “Needs more evidence”) is a historical proposal and is superseded in the Slice 4 implementation by “Not started”, “In progress”, “Needs approval”, “Demonstrated” and “Consistent”. Demonstrated and Consistent remain unavailable until explicit rubric approval. Keep rationale and missing criteria visible. Do not produce a single opaque score or infer mastery from task counts, streaks, time spent or AI confidence.
 
 ## Evidence record
 Capture attempted work, understanding, AI-use disclosure, independent implementation, artifact/test/reviewer evidence, linked criteria and remaining uncertainty. Every journal/evidence record must disclose AI assistance as unassisted, assisted, partially assisted, unknown or not recorded.
 
 ## Platform constraints
 - GitHub Pages static hosting only in MVP; no server, database, runtime SSR, API routes or account system.
-- Tracks, tasks and journal data are stored locally in IndexedDB. JSON backup/export, import and CSV export are planned, not implemented.
+- Tracks, tasks and journal data are merged and stored locally in IndexedDB. Evidence/review stores are implemented in Draft PR #16 but are not merged. JSON backup/export, import and CSV export are planned, not implemented.
 - Public pages indexable; app pages noindex and excluded from sitemap.
 - PWA/offline is optional future scope; requires explicit approval.
 - Optional future backend for opt-in sync/accounts requires a separate decision.
@@ -105,10 +105,10 @@ Guaranteed rankings, employment or accreditation; opaque AI mastery scores; mand
 | 5 | Import modes | Accepted: preview, then “Replace everything” or “Merge (newer updatedAt wins)”; atomic application. Per-record choices deferred. |
 | 6 | Backup reminders | Accepted: dismissible reminder 30 days after last successful export, plus first-export prompt after meaningful data accumulates. |
 | 7 | Evidence URLs | Accepted: HTTP/HTTPS only; reject other schemes; external links use rel="noopener noreferrer"; never fetch, preview or embed. |
-| 8 | Reviews | Accepted: reviewerType is self or external; clearly distinguish in UI. Proposed Consistent corroboration weight: external 2, self 1. |
+| 8 | Reviews | Reviews are supporting, self-reported feedback; reviewer type and label are learner-entered and unauthenticated. They provide context but do not affect computed status or establish independent verification. |
 | 9 | CSV | Accepted: task-centric convenience export; neutralize cells beginning with =, +, - or @; unit tests required. JSON is full backup. |
 | 10 | PWA | Accepted: defer until after Slice 7; separate explicit approval required. |
-| 11 | Bundle/charts | Accepted: 200 KiB gzip initial workspace JS excluding Astro-shared assets; hand-built SVG or lazy-loaded charts; bundle-size check required. |
+| 11 | Bundle/charts | Accepted: 200 KiB gzip for all JavaScript loaded by the initial workspace, including the Astro renderer, React runtime, island and shared assets; hand-built SVG or lazy-loaded charts; bundle-size check required. |
 | 12 | Deletion | Per-record soft-delete and permanent-delete are implemented for tracks, tasks and journal. Delete-all is not implemented; no timed purge. |
 | 13 | License strategy | Accepted: MIT; earlier AGPL/open-core proposal considered and rejected for broad adoption and simple permissive licensing. |
 
@@ -116,10 +116,21 @@ Guaranteed rankings, employment or accreditation; opaque AI mastery scores; mand
 
 - **Demonstrated (NEEDS APPROVAL):** every mandatory criterion has at least one independent artifact.
 - **Consistent (NEEDS APPROVAL):** the demonstration is repeated in a different task or context.
-- Proposed Consistent corroboration: external review weight 2, self review weight 1. Reviews cannot replace the required independent artifact or repeated demonstration.
+- Reviews are supporting, self-reported feedback; reviewer type and label are unauthenticated, and reviews do not affect computed competency status.
 
 
 ## Slice 3 journal contract
 - Journal learning date is the single canonical `date` field: local date-only `YYYY-MM-DD`, never converted through UTC. `attemptedAt` is removed and must not be stored.
 - Entries include title, learned, blocked, next, optional trackId/taskId, confidence 1–5, minutesSpent, and AI-use disclosure.
 - AI disclosure states are assisted, unassisted, partially_assisted, unknown and not_recorded. New/imported entries default to not_recorded; unknown and not_recorded remain separate and are never treated as unassisted.
+
+## Slice 4 competency defaults — NEEDS APPROVAL
+All six criterion rubrics and assessment thresholds are defaults marked **NEEDS APPROVAL** in this file and `docs/DATA_CONTRACTS.md`. Rules are centralized in `src/domain/competencyRules.ts`. Computed levels: Not started, In progress, Needs approval, Demonstrated, Consistent. Demonstrated and Consistent are only available after the rubric is explicitly approved. Demonstrated requires all mandatory criteria with valid evidence. Consistent requires qualifying evidence repeated at least 14 calendar days later in a distinct task or context. Reviews, including records labeled external, cannot establish or elevate Consistent. IC-1 and IC-3 require a linked journal entry explicitly marked unassisted; unknown/not_recorded never qualify. Task completion is irrelevant. Evidence does not expire; show a may-be-stale hint after 180 days.
+
+
+## Slice 4 implementation trust boundary — updated 2026-11-27
+Competency status is calculated from qualifying evidence, not completed tasks. Until the rubric is approved, complete evidence produces `Needs approval` rather than Demonstrated or Consistent. Future-dated evidence is excluded from qualification and consistency repeats must be chronological, at least 14 days apart, and differ by task/context. Review labels are self-entered, not authenticated: a record labeled external is not independently verified and cannot by itself elevate status to Consistent. Rubric criteria and status thresholds remain **NEEDS APPROVAL**. Do not claim certification, job readiness or independent verification from this app's local review form.
+
+
+### Linked-record integrity update — 2026-11-27
+Competency computation now guards active linked journal/task references: missing or deleted linked records are excluded from status progress and qualifying evidence. Rubric thresholds remain NEEDS APPROVAL; complete evidence under an unapproved rubric yields Needs approval. Exact-head CI passed on `a44f071` (run 46439252932), including the linked-record and approval-gate regression coverage.

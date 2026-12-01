@@ -1,11 +1,11 @@
 # Growvidence learner data contracts
 
-- **Status:** Track/task workflows and journal workflows are implemented in the Slice 3 review branch; competency, evidence, review and backup/import remain proposals.
+- **Status:** Slices 1–3 are merged. Slice 4 competency/evidence implementation is in Draft PR #16; database v5 adds local evidence and review stores. Backup/import remains future scope.
 - **Runtime validation:** Zod at persistence/domain boundaries for track/task/journal records.
-- **Persistence:** IndexedDB through the typed `idb` adapter in ADR-0006; database schema version 4 in Slice 3.
+- **Persistence:** IndexedDB through the typed `idb` adapter in ADR-0006; schema version 4 is merged with Slice 3, and schema version 5 evidence/review stores are implemented in Draft PR #16.
 - **Contract version:** `1` (proposed export format)
 
-These contracts define the shape and invariants for local learner records. Track, Task and Journal portions are implemented on the Slice 3 review branch and remain unmerged until maintainer review. Competency, evidence, review and backup/import records are design baselines, not claims that their workflows or storage exist. Keep TypeScript types inferred from runtime schemas rather than maintaining duplicate hand-written types.
+These contracts define the shape and invariants for local learner records. Track, Task and Journal workflows are merged. Slice 4 evidence/review schemas and persistence are implemented on the Draft PR #16 branch and remain unmerged until maintainer review. Backup/import remains proposed. Keep TypeScript types inferred from runtime schemas rather than maintaining duplicate hand-written types.
 
 ## Shared conventions
 
@@ -155,18 +155,15 @@ export const EvidenceLinkSchema = BaseRecord.extend({
   rationale: z.string().min(1).max(2000),
 });
 
-export const AssessmentStatusSchema = z.enum([
-  "not_assessed", "emerging", "developing", "demonstrated", "consistent", "needs_more_evidence"
-]);
-export const CompetencyAssessmentSchema = BaseRecord.extend({
-  competencySlug: CompetencySlugSchema,
-  rubricVersion: z.number().int().positive(),
-  status: AssessmentStatusSchema,
-  rationale: z.string().max(3000),
-  evidenceLinkIds: z.array(Id).max(200),
-  assessedAt: IsoDateTime.nullable().default(null),
-});
-export type CompetencyAssessment = z.infer<typeof CompetencyAssessmentSchema>;
+// Slice 4 supersedes the persisted status sketch: status is derived and is never stored.
+export type CompetencyStatus = "Not started" | "In progress" | "Needs approval" | "Demonstrated" | "Consistent";
+export interface CompetencyAssessment {
+  competencySlug: CompetencySlug;
+  status: CompetencyStatus; // computed from evidence/reviews only
+  criteria: CriterionAssessment[];
+  lastEvidenced: string | null;
+  mayBeStale: boolean;
+}
 
 export const ReviewSchema = BaseRecord.extend({
   evidenceId: Id,
@@ -278,7 +275,7 @@ See the consolidated Open decisions section in `docs/TESTING_PLAN.md` and PR des
 | 5 | Import modes | Accepted: preview, then “Replace everything” or “Merge (newer updatedAt wins)”; atomic application. Per-record choices deferred. |
 | 6 | Backup reminders | Accepted: dismissible reminder 30 days after last successful export, plus first-export prompt after meaningful data accumulates. |
 | 7 | Evidence URLs | Accepted: HTTP/HTTPS only; reject other schemes; external links use rel="noopener noreferrer"; never fetch, preview or embed. |
-| 8 | Reviews | Accepted: reviewerType is self or external; clearly distinguish in UI. Proposed Consistent corroboration weight: external 2, self 1. |
+| 8 | Reviews | Accepted: reviewerType is self or external; distinguish the learner-entered label in UI. Superseded for Slice 4 status computation: reviewer labels are not authenticated and no review can elevate competency status. |
 | 9 | CSV | Accepted: task-centric convenience export; neutralize cells beginning with =, +, - or @; unit tests required. JSON is full backup. |
 | 10 | PWA | Accepted: defer until after Slice 7; separate explicit approval required. |
 | 11 | Bundle/charts | Accepted: 200 KiB gzip for all JavaScript loaded by `/app/`, including the Astro renderer, React runtime, island and shared/imported chunks; hand-built SVG or lazy-loaded charts; bundle-size check required. |
@@ -288,4 +285,26 @@ See the consolidated Open decisions section in `docs/TESTING_PLAN.md` and PR des
 
 - **Demonstrated (NEEDS APPROVAL):** every mandatory criterion has at least one independent artifact.
 - **Consistent (NEEDS APPROVAL):** the demonstration is repeated in a different task or context.
-- Proposed Consistent corroboration: external review weight 2, self review weight 1. Reviews cannot replace the required independent artifact or repeated demonstration.
+- Historical proposal superseded by the Slice 4 trust-model correction: reviews are self-reported and do not elevate competency status.
+
+## Slice 4 runtime evidence contract — NEEDS APPROVAL
+The historical persisted `CompetencyAssessment` and `AssessmentStatusSchema` proposal above is superseded: status is computed from qualifying evidence only and never stored. DB v5 adds evidence and review stores. Evidence records include competency slug, criterion, title, description, context, optional HTTP/HTTPS artifact URL, optional journal/task links. The evidence date is the linked active journal's local date when present; otherwise it is the local calendar date of the evidence creation timestamp. Evidence must have a link or journal to qualify. URLs are never fetched, previewed or embedded. Reviews include evidence ID, self/external reviewer type, reviewer label, feedback, outcome and reviewedAt. Reviewer type and label are learner-entered and unauthenticated; neither self nor externally labeled reviews affect computed status. Every criterion is mandatory in the current implementation, but all rubric definitions currently have `approvalStatus: needs_approval`. When all criteria have qualifying evidence under an unapproved rubric, the computed status is `Needs approval`; `Demonstrated` and `Consistent` are unavailable until explicit maintainer approval. After approval, Demonstrated requires each mandatory criterion; unassisted criteria require a linked journal entry explicitly marked unassisted. Consistent requires Demonstrated plus qualifying evidence at least 14 calendar days later in a distinct task or context. Soft-delete recomputes; permanent evidence deletion also removes associated reviews. No expiry; stale hint after 180 days.
+
+
+## Slice 4 integrity corrections — 2026-11-27
+
+Runtime evidence and review records are now present in the draft PR branch. Evidence must use a criterion key belonging to its competency and optional journal/task references must resolve to existing, active records when saved. Review records must point to existing, active evidence. Soft-delete records can be restored; restoring a review requires its evidence to be active. Permanent evidence deletion cascades to associated reviews.
+
+
+**Trust-model correction:** Reviewer type and reviewer label are learner-entered and are not authenticated. A review marked `external` is not independent verification and no review outcome alone elevates competency status. The current consistency rule uses qualifying, chronologically later evidence at least 14 days apart in a distinct task/context. Future-dated or invalid calendar dates do not qualify or contribute to progress. Rubric and assessment thresholds remain **NEEDS APPROVAL**. Local verification pending.
+
+
+### Restore integrity addendum — 2026-11-27
+Evidence restoration revalidates its criterion and any linked journal/task records, refusing restore when those records remain deleted or unavailable. The evidence/review recovery archive is implemented in the draft UI; review restore is blocked when evidence is deleted. Verification is pending.
+
+
+### Computation guard for deleted linked records — 2026-11-27
+Evidence linked to a journal entry or task that is missing or soft-deleted is excluded from both qualifying evidence and competency progress. This is distinct from save/restore validation: calculation must also guard against records becoming deleted after evidence was saved. Regression coverage added; local execution remained pending at the time of this dated note.
+
+### Verification update — 2026-11-30
+Exact-head GitHub Actions CI passed on `a44f071` (run 46439252932), including the linked-record, local-calendar-date, future-evidence explanation and unapproved-rubric gating tests. Manual browser accessibility validation remains outstanding.

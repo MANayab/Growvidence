@@ -1,6 +1,6 @@
 # Growvidence testing plan and implementation slices
 
-- **Status:** Slice 1 and Slice 2 (PR #12) are merged. Slice 3 Journal implementation and tests are on `feat/slice-3-journal-ai-disclosure` and not yet merged. Slice 2 CI passed on exact head `d307712d63e8d6c6b96a912ea893ae4e2f2fdb58` (runs 45498961099 push and 45498975171 PR); 37 tests, Astro diagnostics, lint, formatting, build, verify-build and bundle gate. Bundle was 99.39 KiB gzip (+3.88 KiB versus Slice 1). Playwright remains deferred to Slice 7.
+- **Status:** Slices 1–3 are merged. Slice 4 competency/evidence implementation and IndexedDB v5 migration are implemented in Draft PR #16, not merged, deployed or released. Earlier local checks passed on `6a95294` (64/64 tests, diagnostics, lint, formatting, build, verify-build and bundle gate); exact-head CI passed on `a44f071` (run 46439252932). The later privacy commit `3f463d0` failed the formatting gate; tests and build were skipped on that exact commit. Manual general-site accessibility checks are recorded below; Competencies evidence/review forms still need a dedicated manual pass. Playwright and full browser accessibility review remain in Slice 7.
 - **Release posture:** Phase 2 design decisions were accepted on 2026-11-21. One slice PR is active at a time; stop after this PR for maintainer review.
 
 ## Test strategy
@@ -12,7 +12,7 @@ Test pure domain rules and Zod schemas:
 - Track/task/journal/evidence/review schema acceptance and rejection boundaries.
 - AI-use disclosure modes, required fields and explicit unknown/not-recorded states.
 - Task lifecycle and date/status invariants.
-- Competency assessment invariants: task completion and streaks never create mastery; unapproved criteria cannot support “Demonstrated”; missing evidence yields “Needs more evidence”.
+- Competency assessment invariants: task completion and streaks never create mastery; unapproved criteria cannot support “Demonstrated” or “Consistent”; complete evidence under an unapproved rubric yields “Needs approval”; missing evidence yields “Not started”.
 - Cross-record referential integrity, duplicate IDs and timestamp consistency.
 - Export serialization, stable IDs, format version and round-trip.
 - CSV escaping and formula-injection neutralization; unit-test cells beginning with =, +, - and @.
@@ -62,7 +62,7 @@ Playwright is not currently installed. Add it only in the dedicated E2E slice wi
 1. First use with no account: app loads under `/Growvidence/app/`, shows local-storage/backup explanation, creates a track and task.
 2. Task lifecycle: create, edit, filter, move through statuses and reload; task completion does not alter competency status.
 3. Journal and AI disclosure: save unassisted, assisted, partially assisted, unknown and not-recorded examples; verify missing disclosure is never interpreted as unassisted.
-4. Evidence and competency: attach evidence, link criteria, add review, verify unapproved criteria and insufficient evidence block demonstrated status.
+4. Evidence and competency: attach evidence, link criteria, add review, verify complete evidence under an unapproved rubric yields “Needs approval” and cannot produce Demonstrated/Consistent; insufficient evidence remains In progress/Not started.
 5. Export/import: preview, then Replace everything and Merge (newer updatedAt wins); verify atomic rollback, 10 MiB rejection, malformed/unsupported files and no per-record choices in MVP.
 6. CSV: verify headers, quoting, line breaks and unit-test neutralization of cells beginning with =, +, - and @.
 7. Delete: soft delete and backup retention, per-record Permanently delete, delete-all confirmation and empty-state reload.
@@ -94,9 +94,9 @@ Each slice is one focused PR, based on freshly verified main, and must stop for 
 | Slice | Scope | Acceptance criteria | “Write this yourself” exercise |
 |---|---|---|---|
 | 1. App shell + persistence | Astro `/app/` entry, one React island, hash navigation, noindex, typed `idb` adapter, Zod settings/track schemas, versioned migrations and settings/minimal tracks repositories. | App direct-load/refresh works at Pages base path; app noindex and sitemap exclusion verified; public pages do not hydrate React; fake-indexeddb repository/schema/upgrade/failure tests pass; storage failures are recoverable; all JavaScript loaded by `/app/`, including React runtime, Astro renderer, island and shared assets, is at most 200 KiB gzip. | Write a typed repository interface for tracks and explain why UI components must not call IndexedDB directly. |
-| 2. Tracks + tasks | Implemented on `feat/slice-2-tracks-tasks`: track CRUD/archive/delete, optional starter tracks, task CRUD/status/list/board, calendar views, v3 migration and repositories. | Repository/migration/date/component tests are included; native labeled status selects provide the keyboard alternative to drag. Await local verification, latest-head CI and manual browser/screen-reader review. | **I should write this myself:** [implement a pure task transition function and test allowed/rejected transitions](EXERCISES/SLICE-2.md). |
+| 2. Tracks + tasks | Implemented and merged in PR #12: track CRUD/archive/delete, optional starter tracks, task CRUD/status/list/board, calendar views, v3 migration and repositories. | Repository/migration/date/component tests and CI passed for the merged slice; native labeled status selects provide the keyboard alternative to drag. Full browser/screen-reader review remains part of Slice 7. | **I should write this myself:** [implement a pure task transition function and test allowed/rejected transitions](EXERCISES/SLICE-2.md). |
 | 3. Journal + AI disclosure | Journal CRUD, task linking, reflection and disclosure form. | Every entry stores one of the five disclosure modes; assisted/partial fields capture tool and contribution; unknown/not-recorded are visibly incomplete; validation and persistence tests pass. | Write a Zod schema for AI-use disclosure and test the difference between unknown and unassisted. |
-| 4. Competency + evidence | Six rubric definitions, criteria, evidence, links, reviews and assessment engine. | Criteria carry approval status; unapproved criteria cannot produce demonstrated; evidence links are referentially valid; assessment is independent of task completion; unit and integration tests pass. | Write one criterion evidence evaluator that returns explicit reasons rather than a numeric mastery score. |
+| 4. Competency + evidence | Six rubric definitions, criteria, evidence, links, reviews and assessment engine. | Criteria carry approval status; complete evidence under an unapproved rubric yields Needs approval and cannot produce Demonstrated/Consistent; approved criteria are required for mastery statuses; evidence links are referentially valid; assessment is independent of task completion; unit and integration tests pass. | Write one criterion evidence evaluator that returns explicit reasons rather than a numeric mastery score. |
 | 5. Export/import/delete | Versioned JSON backup, validated preview, Replace everything and Merge (newer updatedAt wins), CSV convenience export, full local deletion and backup UX. | Valid round-trip; both modes follow the accepted timestamp rules; invalid/oversized/unsupported imports make no writes; transaction failure preserves old data; formula injection neutralized; deletion is verified and explained; no per-record choices. | Write a pure import planner that returns additions, newer-timestamp replacements, equal-timestamp retained records, invalid references and a user-confirmation summary without writing to storage. |
 | 6. Dashboard | Overview, activity summaries, upcoming tasks, recent journal/evidence and competency states. | Dashboard derives from domain data; task/streak counts never imply mastery; charts have text/table alternatives; empty states and responsive/accessibility checks pass. | Write a dashboard view-model function and tests proving competency state is not calculated from task counts. |
 | 7. E2E + accessibility + release review | Playwright, axe, keyboard/screen-reader review, performance, privacy/security threat review and deployment smoke checks. | Critical journeys pass on latest head; keyboard-only flow works; manual review recorded; performance measurements include conditions; threat review and privacy checklist are complete; Pages direct-load and SEO checks pass. | Write one Playwright test for import failure that proves pre-existing user data remains unchanged. |
@@ -124,7 +124,7 @@ A slice is not ready for review until:
 | 5 | Import modes | Accepted: preview, then “Replace everything” or “Merge (newer updatedAt wins)”; atomic application. Per-record choices deferred. |
 | 6 | Backup reminders | Accepted: dismissible reminder 30 days after last successful export, plus first-export prompt after meaningful data accumulates. |
 | 7 | Evidence URLs | Accepted: HTTP/HTTPS only; reject other schemes; external links use rel="noopener noreferrer"; never fetch, preview or embed. |
-| 8 | Reviews | Accepted: reviewerType is self or external; clearly distinguish in UI. Proposed Consistent corroboration weight: external 2, self 1. |
+| 8 | Reviews | Accepted: reviewerType is self or external; distinguish learner-entered labels. Slice 4 trust correction: labels are unauthenticated and reviews do not affect computed status. |
 | 9 | CSV | Accepted: task-centric convenience export; neutralize cells beginning with =, +, - or @; unit tests required. JSON is full backup. |
 | 10 | PWA | Accepted: defer until after Slice 7; separate explicit approval required. |
 | 11 | Bundle/charts | Accepted: 200 KiB gzip for all JavaScript loaded by the initial workspace, including React runtime, Astro renderer, island and shared assets; hand-built SVG or lazy-loaded charts; bundle-size check required. |
@@ -134,7 +134,7 @@ A slice is not ready for review until:
 
 - **Demonstrated (NEEDS APPROVAL):** every mandatory criterion has at least one independent artifact.
 - **Consistent (NEEDS APPROVAL):** the demonstration is repeated in a different task or context.
-- Proposed Consistent corroboration: external review weight 2, self review weight 1. Reviews cannot replace the required independent artifact or repeated demonstration.
+- Historical review-weight proposal superseded: reviewer labels are self-reported and reviews do not elevate competency status.
 
 ### Additional required tests
 
@@ -145,3 +145,43 @@ A slice is not ready for review until:
 - Bundle-size check lists every JavaScript file loaded by `/app/`, reports each file's gzip size and the summed total, and fails when the total exceeds 200 KiB.
 - Slice 1 smoke test renders workspace navigation and an honest initial storage state.
 - Storage error mapping covers quota exhaustion, unavailable storage and unexpected database closure; blocked-upgrade and migration-failure messages must not imply data was deleted.
+
+## Slice 4 competency tests (draft)
+- Domain: task independence, unknown/not_recorded for unassisted, soft-deleted and future-dated evidence, local-calendar date boundary, same-day repeat, 13/14-day boundary, distinct task/context repeat, self-reported review labels not affecting status, stale hint.
+- Migration v4-to-v5: verify preservation of settings, tracks, tasks and journal entries; forced abort must retain v4 and avoid unhandled rejection.
+- Manual browser: link evidence, associate criteria/journal/task, check unknown/not_recorded exclusion, verify self/external labels are disclosed as unauthenticated and do not affect status, verify 14-day repeat, delete/restore/permanent-delete and status recalculation; keyboard-only, screen-reader, focus, reduced-motion and narrow-viewport checks.
+
+
+## Slice 4 integrity/recovery regression additions — 2026-11-27
+- Future-dated evidence is excluded from criterion qualification and progress; invalid/non-canonical date-only values are rejected by computation.
+- Repeat evidence must be chronologically later by at least 14 days and distinct by task/context; 13-day and future-date tests are included.
+- Self-entered external reviewer labels do not independently elevate competency status.
+- Persistence tests added for evidence and review reference validation, soft-delete/restore, review restoration guard, and permanent evidence deletion cascading reviews.
+- Repository tests and automated checks have passed on earlier branch heads; rerun them on the latest head after the local-calendar-date fix. Manual keyboard/focus/screen-reader/reduced-motion/responsive checks remain outstanding. Automated coverage is not proof of accessibility.
+
+
+### Follow-up integrity case — 2026-11-27
+- Added a domain regression case proving evidence linked to deleted journal/task records does not qualify or contribute to In progress status.
+- Confirm final branch-head formatting, domain tests, persistence tests, full checks/build/size gates and manual accessibility review before merge.
+
+
+## Manual accessibility verification — 2026-11-30
+
+This section records maintainer-observed manual checks. These observations are not a WCAG conformance claim, automated axe result or full assistive-technology audit.
+
+### Completed general-site checks
+
+- **Keyboard-only navigation:** Passed. Tab and Shift+Tab traversal, visible focus/order, and Enter/Space operation were checked on the general site navigation and interactive controls.
+- **Windows Narrator:** Passed for the navigation/landmark sample checked. Announcements included the skip-to-content link, primary navigation links, banner/header, main navigation, and portal/privacy navigation. This did not cover every workspace form or dynamic message.
+- **Reduced motion:** Windows Accessibility > Visual effects > Animation effects was disabled. No continuing animation was observed. Browser-level `prefers-reduced-motion` emulation was not independently verified.
+- **Narrow viewport:** Chrome DevTools at 320 × 800 px; no clipped text, overlap, unreadable content or unwanted horizontal scrolling was observed.
+- **200% zoom:** No disappearing/overlapping content or horizontal scrolling was observed.
+
+### Still required for Slice 4
+
+- Manually exercise every Competencies evidence/review form: create, edit, link criteria/journal/task records, validation errors, save failures, status feedback, archive/restore and permanent deletion.
+- Verify keyboard focus order, dialog focus/return behavior and operation of all Competencies controls using keyboard only.
+- Use Narrator to verify accessible names, descriptions, validation feedback and dynamic status announcements for the Competencies forms and evidence/review actions.
+- Repeat responsive and zoom checks on the Competencies views, including evidence/review forms and recovery controls.
+
+Automated coverage and manual coverage are separate: Vitest domain/repository/component tests and fake-indexeddb migration tests exercise logic, validation and persistence boundaries; they do not prove real-browser keyboard behavior, screen-reader announcements, operating-system reduced-motion behavior or responsive usability of every form. Complete the outstanding Competencies manual pass before treating Slice 4 as merge-ready.

@@ -1,7 +1,7 @@
 # Growvidence roadmap
 
-**Last updated:** 2026-11-25  
-**Current state:** Phase 1, Slice 1, Slice 2 and Slice 3 (journal and AI-use disclosure) are merged and available in the browser-local workspace. Competency tracking, evidence review, backup/export/import and dashboard remain planned.
+**Last updated:** 2026-12-01  
+**Current state:** Slices 1–3 are merged and available in the browser-local workspace. Slice 4 competency/evidence implementation is complete in Draft PR #16 as a preview, but is not merged, deployed or released. Backup/export/import and dashboard remain future scope. Competencies evidence/review forms still need a manual accessibility pass.
 
 ## Completed
 
@@ -24,7 +24,7 @@
 
 ## Current product status
 
-The public landing page and publishing pipeline exist. Slice 1 provides the `/app/` shell and IndexedDB v2 adapter; Slice 2 track/task workflows and v3 task store are merged in PR #12. Slice 3 journal workflows and AI-use disclosure are merged, including the v4 journal store. Competency assessment, evidence manager, backup/import/export and dashboard remain future slices.
+The public landing page and publishing pipeline exist. Slice 1 provides the `/app/` shell and IndexedDB v2 adapter; Slice 2 track/task workflows and v3 task store are merged in PR #12. Slice 3 journal workflows and AI-use disclosure are merged, including the v4 journal store. Slice 4 competency assessment and evidence/review manager are implemented in Draft PR #16 with IndexedDB v5, but are not yet merged, deployed or released. Backup/import/export and dashboard remain future slices.
 
 ## Slice 2 — Tracks and tasks (merged in PR #12)
 
@@ -111,7 +111,7 @@ Update this roadmap only through focused pull requests. The maintainer reviews a
 | 5 | Import modes | Accepted: preview, then “Replace everything” or “Merge (newer updatedAt wins)”; atomic application. Per-record choices deferred. |
 | 6 | Backup reminders | Accepted: dismissible reminder 30 days after last successful export, plus first-export prompt after meaningful data accumulates. |
 | 7 | Evidence URLs | Accepted: HTTP/HTTPS only; reject other schemes; external links use rel="noopener noreferrer"; never fetch, preview or embed. |
-| 8 | Reviews | Accepted: reviewerType is self or external; clearly distinguish in UI. Proposed Consistent corroboration weight: external 2, self 1. |
+| 8 | Reviews | Accepted: reviewerType is self or external; distinguish learner-entered labels. Slice 4 trust correction: labels are unauthenticated and reviews do not affect computed status. |
 | 9 | CSV | Accepted: task-centric convenience export; neutralize cells beginning with =, +, - or @; unit tests required. JSON is full backup. |
 | 10 | PWA | Accepted: defer until after Slice 7; separate explicit approval required. |
 | 11 | Bundle/charts | Accepted: 200 KiB gzip for all JavaScript loaded by the initial workspace, including React runtime, Astro renderer, island and shared assets; hand-built SVG or lazy-loaded charts; bundle-size check required. |
@@ -122,4 +122,10 @@ Update this roadmap only through focused pull requests. The maintainer reviews a
 
 - **Demonstrated (NEEDS APPROVAL):** every mandatory criterion has at least one independent artifact.
 - **Consistent (NEEDS APPROVAL):** the demonstration is repeated in a different task or context.
-- Proposed Consistent corroboration: external review weight 2, self review weight 1. Reviews cannot replace the required independent artifact or repeated demonstration.
+- Historical review-weight proposal superseded: reviewer labels are self-reported and reviews do not elevate competency status.
+
+## Slice 4 — competency/evidence implementation (Draft PR #16)
+
+The feature branch contains six competency areas and 18 criterion definitions, computed statuses, IndexedDB v5 evidence/review stores, active-reference validation, deleted-record recovery, restore guards, and permanent evidence deletion with review cascade. Computation excludes future-dated/invalid evidence and evidence whose linked journal/task is missing or deleted. Consistency requires qualifying evidence at least 14 calendar days later in a distinct task or context. Reviewer type, label and feedback are learner-entered, unauthenticated supporting feedback; reviews do not affect status. Rubric criteria and thresholds remain **NEEDS APPROVAL**; complete evidence under these unapproved rules yields `Needs approval`, never Demonstrated or Consistent. The privacy page wording is updated in the PR branch. PR #16 remains Draft and the feature is not merged, deployed or released.
+
+Manual accessibility verification has covered general site keyboard navigation, Narrator navigation landmarks/links, reduced-motion setting observation, a 320 px viewport and 200% zoom. The Competencies evidence/review forms, form validation, dynamic status announcements and their complete keyboard/screen-reader interactions still need a dedicated manual pass. The previous exact-head CI result on `a44f071` is historical; the privacy commit `3f463d0` failed the formatting gate, so unit tests and build were skipped on that commit. Verify the latest branch head before merge.

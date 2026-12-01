@@ -1,10 +1,10 @@
 # Growvidence project memory
 
-**Last updated:** 2026-11-25 — Slice 3 merged; license/privacy PR in progress  
-**Current phase:** Legal, license and privacy documentation  
-**Latest verified main:** 8353d82752f99c729de87a8eb700196235c6741a
-**Current branch:** legal/mit-license-privacy
-**Current PR:** legal/mit-license-privacy — license, privacy page and public-site truth updates (draft)
+**Last updated:** 2026-12-01 — Slice 4 documentation and status synchronization  
+**Current phase:** Slice 4 Draft PR #16 review and manual verification follow-up  
+**Latest verified main:** not rechecked in this update
+**Current branch:** feat/slice-4-competencies-evidence
+**Current PR:** [#16 — competency and evidence engine](https://github.com/MANayab/Growvidence/pull/16), Draft; no merge or release authorized
 
 ## Repository and product
 
@@ -34,7 +34,7 @@
 - The public landing page is live.
 - Slice 1 is merged in PR #10 at commit `c93c5e89b67194fcf6c08bca00e0d01c73347660`; merge commit on main: `8e61768fc0db709c7b6db047d0f0dc8035200dee`. It adds the `/app/` shell, React island, hash navigation, theme preference, IndexedDB v2 adapter, settings/minimal tracks repositories and initial persistence tests. Deployment of this merged app shell has not been independently verified in this update.
 - The measured JavaScript loaded by `/app/` is **95.51 KiB gzip of the 200 KiB budget**, including the workspace island, Astro renderer and React runtime. CI bundle-size check passed on the PR #10 head.
-- Track/task management from Slice 2 is merged in PR #12. Slice 3 journal and AI-use disclosure are merged and available in the workspace. Exact-head CI run 45515783505 is green; maintainer reports 46 tests, build/verify-build passed and bundle 102.31 KiB gzip. Competency assessment, evidence manager, backup/import/export and dashboard remain unimplemented.
+- Track/task management from Slice 2 is merged in PR #12. Slice 3 journal and AI-use disclosure are merged and available in the workspace. Slice 4 competency assessment and evidence/review manager are implemented in Draft PR #16 with IndexedDB v5, but are not merged, deployed or released. Backup/import/export and dashboard remain future scope.
 - No authentication, backend, cloud sync, analytics or payments.
 - PWA/offline remains optional future scope and requires explicit confirmation.
 - Sitemap includes the homepage and indexable public pages; `/app/` remains noindex and excluded from sitemap. Do not disallow it in robots.txt.
@@ -111,9 +111,9 @@ PR #8 merged. This follow-up branch starts from main SHA `11dee6e216da49bdee3a6a
 
 PR #8 established the Phase 2 design package and has been merged. Its open-decision review is superseded by the accepted decisions recorded below and in follow-up PR #9.
 
-## Current handoff
+## Previous handoff (historical; superseded 2026-12-01)
 
-PR #13 (Slice 3) and PR #14 (README SVG visuals) are merged. Latest verified `main` is `8353d82752f99c729de87a8eb700196235c6741a`. Current work is the legal/privacy Draft PR on `legal/mit-license-privacy`; do not merge or push to `main`.
+PR #13 (Slice 3) and PR #14 (README SVG visuals) were merged. The legal/privacy work was subsequently incorporated into the Slice 4 feature branch; current handoff is recorded above.
 
 ## Decisions log — 2026-11-21
 
@@ -126,7 +126,7 @@ PR #13 (Slice 3) and PR #14 (README SVG visuals) are merged. Latest verified `ma
 | 5 | Import modes | Accepted: preview, then “Replace everything” or “Merge (newer updatedAt wins)”; atomic application. Per-record choices deferred. |
 | 6 | Backup reminders | Accepted: dismissible reminder 30 days after last successful export, plus first-export prompt after meaningful data accumulates. |
 | 7 | Evidence URLs | Accepted: HTTP/HTTPS only; reject other schemes; external links use rel="noopener noreferrer"; never fetch, preview or embed. |
-| 8 | Reviews | Accepted: reviewerType is self or external; clearly distinguish in UI. Proposed Consistent corroboration weight: external 2, self 1. |
+| 8 | Reviews | Reviews are supporting, self-reported feedback; reviewer type and label are learner-entered and unauthenticated. They provide context but do not affect computed status or establish independent verification. |
 | 9 | CSV | Accepted: task-centric convenience export; neutralize cells beginning with =, +, - or @; unit tests required. JSON is full backup. |
 | 10 | PWA | Accepted: defer until after Slice 7; separate explicit approval required. |
 | 11 | Bundle/charts | Accepted: 200 KiB gzip for all JavaScript loaded by `/app/`, including Astro renderer, React runtime, island and shared/imported chunks; measured Slice 1 total is 95.51 KiB gzip. Hand-built SVG or lazy-loaded charts; bundle-size check required. |
@@ -137,7 +137,7 @@ PR #13 (Slice 3) and PR #14 (README SVG visuals) are merged. Latest verified `ma
 
 - **Demonstrated (NEEDS APPROVAL):** every mandatory criterion has at least one independent artifact.
 - **Consistent (NEEDS APPROVAL):** the demonstration is repeated in a different task or context.
-- Proposed Consistent corroboration: external review weight 2, self review weight 1. Reviews cannot replace the required independent artifact or repeated demonstration.
+- Reviews are supporting, self-reported feedback; reviewer type and label are unauthenticated and do not affect computed competency status.
 
 
 ## License decision — MIT
@@ -146,3 +146,48 @@ PR #13 (Slice 3) and PR #14 (README SVG visuals) are merged. Latest verified `ma
 - The earlier AGPL/open-core recommendation was considered and rejected in favor of a simple permissive license. MIT does not prevent commercial reuse or competing hosted forks.
 - Contributions use inbound = outbound MIT licensing. No DCO or CLA requirement is currently documented.
 - Privacy page work must state only code-audited facts; local browser data is IndexedDB. No accounts, analytics, app-set cookies, uploads or third-party runtime requests were found in the source files reviewed; this was not a full built-output/network audit.
+
+## Current Slice 4 handoff — 2026-12-01
+- PR #16 remains Draft and open on `feat/slice-4-competencies-evidence`. The latest committed privacy update is `3f463d0`; this documentation/status synchronization follows it.
+- Six competency areas and 18 criteria, evidence/review records, IndexedDB v5, validation, restore/recovery and deletion cascade are implemented on the branch. Criteria and rubric thresholds remain NEEDS APPROVAL; complete evidence yields Needs approval. Reviews are supporting self-reported feedback only and never affect computed status.
+- The privacy page was updated in PR #16 to describe local evidence/review storage, external artifact links and deletion behavior. Do not revert it or edit it in this documentation update.
+- The homepage status, `llms.txt`, README, roadmap, changelog and testing plan are being synchronized to describe Slice 4 as a preview in an unmerged/unreleased Draft PR.
+- Manual general-site checks completed: keyboard navigation, Narrator navigation/landmarks sample, reduced-motion setting observation, 320 px viewport and 200% zoom. Competencies evidence/review forms still need manual keyboard, Narrator, validation/status-feedback and recovery-action testing.
+- CI on privacy commit `3f463d0` failed the formatting gate only; unit tests and build were skipped. Do not report tests/build as passing on that exact head. Verify all checks on the latest commit before merge.
+- No sitemap.xml entry change is intended; app route remains excluded and public routes unchanged.
+
+
+## Slice 4 integrity follow-up — 2026-11-27
+PR #16 remains a Draft. New commits on `feat/slice-4-competencies-evidence`:
+- `54bdf069`: exclude future evidence dates from qualification; enforce chronological 14-day repeat; reviews are self-entered and no longer elevate competency status.
+- `708f0f7`: explicitly mark the review argument unused in computation (follow-up clean-up).
+- `abf951f`: domain regression tests for 13-day boundary, future evidence, and external-labelled self-entered reviews.
+These commits were written through GitHub file updates; the code has not yet been run through local TypeScript, lint, Prettier, test, build, or CI. Repository relationship checks, deleted-record recovery UI, accessibility, persistence tests and docs synchronization remain to do. Do not claim merge-ready.
+
+
+### Follow-up update — 2026-11-27 (after integrity/recovery implementation)
+Additional draft commits add repository checks for active evidence references, criterion membership, and reviews bound to active evidence; evidence restore checks linked records; and the competency UI has an archive for soft-deleted evidence/reviews with restore and permanent-delete controls. Evidence permanent deletion cascades review deletion. The component now focuses its status feedback after updates and the review restore control is disabled when its parent evidence is deleted. These updates have not been locally tested or CI-verified. The GitHub file-update API created a no-op commit when a test edit failed to match; that commit has no content diff.
+
+
+### Computation integrity addendum — 2026-11-27
+Read-time competency computation also ignores evidence whose optional linked journal/task is unavailable or soft-deleted, preventing stale links from contributing either qualification or progress. Test added; verification pending.
+
+
+## Troubleshooting log — 2026-11-30
+
+### 1. HTTPS colon handling
+- **Reported issue:** An HTTPS-related bug involving the colon in the `https:` scheme.
+- **Evidence/status:** The issue was called out for the debugging log, but the exact failing input, affected code path, root cause, and verified fix are not present in the current handoff. Keep those details unconfirmed until the original failure and repair are documented.
+- **Follow-up:** When available, record a minimal failing example, the exact file/function, the root cause, the repair, and a regression test.
+
+### 2. Missing task fixtures in competency tests
+- **Reported issue:** Competency tests were missing task fixtures required for linked-task scenarios.
+- **Resolution evidence:** Commit `af4b888` is titled `fix: add active task fixtures to competency tests`. The later full local suite passed 64/64 tests, including 11 competency-domain tests, and exact-head CI passed on commit `6a95294`.
+- **Follow-up:** Keep active task fixtures explicit in tests that exercise evidence linked to tasks; include missing, inactive/soft-deleted, and valid active linked-task cases where relevant.
+
+
+### 3. Local calendar date versus UTC — 2026-11-30
+- **Reported issue:** Competency computation compared date-only evidence against `now.toISOString()`, which uses UTC. In positive-offset time zones, evidence created shortly after local midnight could be treated as future-dated until UTC crossed midnight.
+- **Root cause:** The computation used a UTC date boundary for learner-facing local calendar dates; the fallback evidence date also sliced the UTC timestamp instead of converting it to the browser's local calendar date.
+- **Fix:** Derive the current and fallback evidence dates with local calendar getters, and calculate staleness from date-only calendar-day values. Add a regression test using `Asia/Kolkata` at a UTC/local date boundary. Code fix: `97ea6a2`; test fixture correction: `2ee9357`.
+- **Verification:** Exact-head CI passed on `a44f071` (run 46439252932), including the local-date regression, future-evidence explanation and rubric-approval gate tests. Manual browser accessibility validation remains outstanding.
