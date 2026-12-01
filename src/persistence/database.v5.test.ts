@@ -1,7 +1,11 @@
 import "fake-indexeddb/auto";
 import { openDB } from "idb";
 import { afterEach, describe, expect, it } from "vitest";
-import { LATEST_SCHEMA_VERSION, openDatabase, type GrowvidenceDB } from "./database";
+import {
+  LATEST_SCHEMA_VERSION,
+  openDatabase,
+  type GrowvidenceDB,
+} from "./database";
 const openHandles: { close(): void }[] = [];
 afterEach(() => openHandles.splice(0).forEach((db) => db.close()));
 async function makeV4(name: string, precreateEvidence = false) {

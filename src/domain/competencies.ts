@@ -50,18 +50,33 @@ const isValidDate = (date: string) =>
   Number.isFinite(Date.parse(date + "T00:00:00Z")) &&
   new Date(Date.parse(date + "T00:00:00Z")).toISOString().slice(0, 10) === date;
 type CriterionRuleLike = { requiresUnassisted: boolean };
-function exclusionReason(e: Evidence, rule: CriterionRuleLike, journals: JournalEntry[], tasks: Task[], today: string): string | null {
-  const journal = e.journalEntryId ? journals.find((item) => item.id === e.journalEntryId) : undefined;
-  if (e.journalEntryId && (!journal || journal.deletedAt)) return "its linked journal entry was deleted or is unavailable";
-  const task = e.taskId ? tasks.find((item) => item.id === e.taskId) : undefined;
-  if (e.taskId && (!task || task.deletedAt)) return "its linked task was deleted or is unavailable";
+function exclusionReason(
+  e: Evidence,
+  rule: CriterionRuleLike,
+  journals: JournalEntry[],
+  tasks: Task[],
+  today: string,
+): string | null {
+  const journal = e.journalEntryId
+    ? journals.find((item) => item.id === e.journalEntryId)
+    : undefined;
+  if (e.journalEntryId && (!journal || journal.deletedAt))
+    return "its linked journal entry was deleted or is unavailable";
+  const task = e.taskId
+    ? tasks.find((item) => item.id === e.taskId)
+    : undefined;
+  if (e.taskId && (!task || task.deletedAt))
+    return "its linked task was deleted or is unavailable";
   const date = evidenceDate(e, journals);
-  if (!isValidDate(date)) return "its evidence date is invalid and cannot count";
+  if (!isValidDate(date))
+    return "its evidence date is invalid and cannot count";
   if (date > today) return `dated in the future; counts from ${date}`;
   const hasLink = !!e.linkUrl && /^https?:\/\//i.test(e.linkUrl);
   const activeJournal = journal && !journal.deletedAt ? journal : undefined;
-  if (rule.requiresUnassisted && activeJournal?.aiUse.mode !== "unassisted") return "linked journal entry is not marked unassisted (required here)";
-  if (!hasLink && !activeJournal) return "no qualifying artifact or journal link";
+  if (rule.requiresUnassisted && activeJournal?.aiUse.mode !== "unassisted")
+    return "linked journal entry is not marked unassisted (required here)";
+  if (!hasLink && !activeJournal)
+    return "no qualifying artifact or journal link";
   return null;
 }
 export function computeCompetencies(
@@ -77,10 +92,22 @@ export function computeCompetencies(
   const today = localDate(now);
   return COMPETENCY_RULES.map((comp) => {
     const criteria = comp.criteria.map((rule) => {
-      const related = evidence.filter((e) => !e.deletedAt && e.competencySlug === comp.slug && e.criterionKey === rule.key);
-      const classified = related.map((item) => ({ item, reason: exclusionReason(item, rule, journals, tasks, today) }));
-      const good = classified.filter((item) => item.reason === null).map((item) => item.item);
-      const excludedEvidence = classified.filter((item) => item.reason !== null).map((item) => ({ evidence: item.item, reason: item.reason! }));
+      const related = evidence.filter(
+        (e) =>
+          !e.deletedAt &&
+          e.competencySlug === comp.slug &&
+          e.criterionKey === rule.key,
+      );
+      const classified = related.map((item) => ({
+        item,
+        reason: exclusionReason(item, rule, journals, tasks, today),
+      }));
+      const good = classified
+        .filter((item) => item.reason === null)
+        .map((item) => item.item);
+      const excludedEvidence = classified
+        .filter((item) => item.reason !== null)
+        .map((item) => ({ evidence: item.item, reason: item.reason! }));
       return {
         criterionKey: rule.key,
         label: rule.label,
@@ -88,7 +115,12 @@ export function computeCompetencies(
         satisfied: good.length > 0,
         evidence: good,
         excludedEvidence,
-        explanation: good.length ? "Satisfied by " + good.length + " qualifying item(s)." : excludedEvidence.length ? excludedEvidence.length + " evidence item(s) excluded; see the reason(s) below." : "No qualifying evidence yet.",
+        explanation: good.length
+          ? "Satisfied by " + good.length + " qualifying item(s)."
+          : excludedEvidence.length
+            ? excludedEvidence.length +
+              " evidence item(s) excluded; see the reason(s) below."
+            : "No qualifying evidence yet.",
       };
     });
     const valid = criteria.flatMap((x) => x.evidence),

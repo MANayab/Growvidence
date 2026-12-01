@@ -148,7 +148,8 @@ export default function CompetenciesView({
       <p className="workspace-eyebrow">Computed, evidence-based</p>
       <h2 id="competencies-title">Competencies</h2>
       <p>
-        Growvidence tracks evidence against a learning rubric; it does not certify professional competency or employment readiness.
+        Growvidence tracks evidence against a learning rubric; it does not
+        certify professional competency or employment readiness.
       </p>
       <p>
         Task completion never changes competency status. Deleting evidence
@@ -184,8 +185,14 @@ export default function CompetenciesView({
               <p>{c.requirement}</p>
               <p>{c.explanation}</p>
               {[
-                ...c.evidence.map((ev) => ({ ev, excludedReason: null as string | null })),
-                ...c.excludedEvidence.map(({ evidence: ev, reason }) => ({ ev, excludedReason: reason })),
+                ...c.evidence.map((ev) => ({
+                  ev,
+                  excludedReason: null as string | null,
+                })),
+                ...c.excludedEvidence.map(({ evidence: ev, reason }) => ({
+                  ev,
+                  excludedReason: reason,
+                })),
               ].map(({ ev, excludedReason }) => (
                 <div className="evidence-row" key={ev.id}>
                   <strong>{ev.title}</strong>
@@ -481,7 +488,8 @@ export default function CompetenciesView({
           </select>
         </label>
         <p id="reviewer-authentication-note">
-          Growvidence cannot verify who a reviewer is. Reviewer type and label are entered by you and are not independently authenticated.
+          Growvidence cannot verify who a reviewer is. Reviewer type and label
+          are entered by you and are not independently authenticated.
         </p>
         <label>
           Reviewer label

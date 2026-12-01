@@ -159,7 +159,9 @@ export class IndexedDbReviewsRepository {
       throw new Error("Restore the linked evidence first.");
     }
     const now = new Date().toISOString();
-    await reviewsStore.put(ReviewSchema.parse({ ...item, deletedAt: null, updatedAt: now }));
+    await reviewsStore.put(
+      ReviewSchema.parse({ ...item, deletedAt: null, updatedAt: now }),
+    );
     await tx.done;
   }
   async permanentlyDelete(id: string): Promise<void> {

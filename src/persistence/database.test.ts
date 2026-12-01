@@ -3,7 +3,11 @@ import "fake-indexeddb/auto";
 import { openDB } from "idb";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { LATEST_SCHEMA_VERSION, openDatabase, type GrowvidenceDB } from "./database";
+import {
+  LATEST_SCHEMA_VERSION,
+  openDatabase,
+  type GrowvidenceDB,
+} from "./database";
 
 const opened: Array<{ close: () => void }> = [];
 let databaseSequence = 0;

@@ -154,14 +154,25 @@ describe("evidence/review persistence", () => {
   it("checks parent evidence and restores a review in one readwrite transaction across both stores", async () => {
     const p = await setup();
     await p.evidence.save(evidence);
-    const review = { ...recordBase, id: ids.review, evidenceId: ids.evidence, reviewerType: "self" as const, reviewerLabel: "Learner", feedback: "Feedback", outcome: "confirm" as const, reviewedAt: stamp };
+    const review = {
+      ...recordBase,
+      id: ids.review,
+      evidenceId: ids.evidence,
+      reviewerType: "self" as const,
+      reviewerLabel: "Learner",
+      feedback: "Feedback",
+      outcome: "confirm" as const,
+      reviewedAt: stamp,
+    };
     await p.reviews.save(review);
     await p.reviews.softDelete(ids.review);
     const transaction = vi.spyOn(p.database, "transaction");
     await p.reviews.restore(ids.review);
     expect(transaction).toHaveBeenCalledTimes(1);
-    expect(transaction).toHaveBeenCalledWith(["reviews", "evidence"], "readwrite");
+    expect(transaction).toHaveBeenCalledWith(
+      ["reviews", "evidence"],
+      "readwrite",
+    );
     expect(await p.reviews.get(ids.review)).toMatchObject({ deletedAt: null });
   });
-
 });
