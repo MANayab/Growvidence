@@ -401,7 +401,8 @@ export default function WorkspaceIsland() {
                 {item.id !== "tracks" &&
                 item.id !== "tasks" &&
                 item.id !== "settings" &&
-                item.id !== "journal" ? (
+                item.id !== "journal" &&
+                item.id !== "competencies" ? (
                   <span className="nav-status">Planned</span>
                 ) : null}
               </a>

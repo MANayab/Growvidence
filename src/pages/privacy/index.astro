@@ -10,14 +10,17 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     <p class="eyebrow">Privacy</p>
     <h1>Privacy policy</h1>
     <p>
-      <strong>Last updated: 25 November 2026</strong>
+      <strong>Last updated: 1 December 2026</strong>
     </p>
 
     <h2>Learning data stays in this browser</h2>
     <p>
-      Tracks, tasks, journal entries, and your theme preference are stored in
-      this browser's IndexedDB. The app's code is designed to keep learner
-      records on this device; it does not send them to a Growvidence backend.
+      Tracks, tasks, journal entries, evidence records, reviews, and your theme
+      preference are stored in this browser's IndexedDB. Evidence may include
+      titles, descriptions, competency criteria, context, artifact links, and
+      optional links to journal entries or tasks. Reviews may include reviewer
+      type and label, feedback, outcome, and review date. Learner records remain
+      local to this browser; the app does not send them to a Growvidence backend.
       Browser storage is not a backup and can be cleared or lost.
     </p>
 
@@ -35,6 +38,12 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       third-party runtime requests from the app. This is a limited source
       review: the generated site and live browser network traffic were not
       independently inspected as part of this change.
+    </p>
+    <p>
+      Artifact links are never fetched, previewed or embedded by Growvidence.
+      If you click an artifact link, you leave this site and visit the third
+      party. That site has its own privacy practices and may receive ordinary
+      request information, such as your IP address and browser details.
     </p>
     <p>
       The site includes a Google Search Console verification meta tag. That
@@ -55,19 +64,18 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
     <h2>Deleting your data</h2>
     <p>
-      In the learner workspace, use Delete on a track, task or journal entry to
-      move it to deleted records, then use Permanently delete for that record.
-      Permanent deletion cannot be undone.
+      In the learner workspace, use Delete on a track, task, journal entry,
+      evidence record or review to move them to deleted records. Soft-deleted
+      items can be restored while they remain in deleted records. Use
+      Permanently delete to erase a record; permanent deletion cannot be undone.
+      Permanently deleting evidence also permanently deletes its associated
+      reviews.
     </p>
     <p>
       To remove the app's stored data from your browser, clear the site data for{" "}
       <code>manayab.github.io</code> in your browser settings. This removes the
       local Growvidence database, including records you have not permanently
       deleted in the app.
-    </p>
-    <p>
-      Backup/export, import/restore and a dedicated delete-all-data feature are
-      planned but are not implemented.
     </p>
 
     <h2>Contact</h2>
