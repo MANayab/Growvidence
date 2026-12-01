@@ -1,9 +1,9 @@
 # Growvidence learner data contracts
 
-- **Status:** Slices 1–3 are merged. Slice 4 competency/evidence implementation is in Draft PR #16; database v5 adds local evidence and review stores. Backup/import remains future scope.
+- **Status:** Slices 1–4 are merged; database v5 contains the six user-data stores documented below. Slice 5a-1 defines the pure versioned backup format and validation contract.
 - **Runtime validation:** Zod at persistence/domain boundaries for track/task/journal records.
-- **Persistence:** IndexedDB through the typed `idb` adapter in ADR-0006; schema version 4 is merged with Slice 3, and schema version 5 evidence/review stores are implemented in Draft PR #16.
-- **Contract version:** `1` (proposed export format)
+- **Persistence:** IndexedDB through the typed `idb` adapter in ADR-0006; schema version 5 contains settings, tracks, tasks, journalEntries, evidence and reviews, plus internal meta.
+- **Contract version:** `1` (`exportFormatVersion`)
 
 These contracts define the shape and invariants for local learner records. Track, Task and Journal workflows are merged. Slice 4 evidence/review schemas and persistence are implemented on the Draft PR #16 branch and remain unmerged until maintainer review. Backup/import remains proposed. Keep TypeScript types inferred from runtime schemas rather than maintaining duplicate hand-written types.
 
@@ -225,28 +225,54 @@ When a tool is used, record its name where known and a concise account of what i
 
 ## Versioned JSON backup
 
-The canonical backup envelope is the `ExportPayloadSchema` above:
+The current canonical backup envelope is version 1 and contains exactly the six user-data stores below. It is separate from the IndexedDB schema version.
 
-- `format`: fixed discriminator `growvidence-backup`.
-- `formatVersion`: independently versioned interchange format (starts at 1).
-- `databaseSchemaVersion`: local IndexedDB schema version represented by the export.
-- `appVersion`: application version that produced it.
-- `exportedAt`: timestamp generated at export time.
-- `records`: full-fidelity arrays for all supported stores, including soft-deleted records so backups can faithfully restore user data.
+```ts
+{
+  exportFormatVersion: 1,
+  schemaVersion: number, // LATEST_SCHEMA_VERSION represented by the export
+  exportedAt: string, // UTC ISO 8601 timestamp ending in Z
+  counts: {
+    settings: number,
+    tracks: number,
+    tasks: number,
+    journalEntries: number,
+    evidence: number,
+    reviews: number
+  },
+  data: {
+    settings: Settings[],
+    tracks: Track[],
+    tasks: Task[],
+    journalEntries: JournalEntry[],
+    evidence: Evidence[],
+    reviews: Review[]
+  }
+}
+```
 
-Export must be UTF-8 JSON with a clear filename, e.g. `growvidence-backup-YYYY-MM-DD.json`. Do not embed user data in the filename beyond the date.
+- Validate each record with the existing Zod schemas in `src/persistence/schemas.ts`; keep TypeScript types inferred from those schemas.
+- Include soft-deleted records. Permanently deleted records are absent from future backups.
+- Counts must exactly match the corresponding array lengths.
+- IDs must be unique within each store. Validate references: tasks to tracks; evidence's non-null journal/task links to journal entries/tasks; reviews to evidence.
+- `exportedAt` is generated in UTC. Task and journal date-only values remain local-calendar `YYYY-MM-DD` strings and are not converted to UTC.
+- The 10 MiB import ceiling is checked before parsing. Parse untrusted JSON safely, reject unsupported export format versions and schema versions newer than the app, and validate the complete envelope and references before any later import workflow.
+- Imported HTML, script-looking text and Markdown remain plain string data; never evaluate imported content.
+
+### Superseded historical envelope
+
+The older proposed `ExportPayloadSchema` envelope (`format`, `formatVersion`, `databaseSchemaVersion`, and `records`) is superseded. It listed `competencies`, `assessments` and `evidenceLinks`, which are not stored user-data stores in the current database. Competency rubrics live in application code and competency status is computed from evidence/reviews, never stored. The current backup therefore contains only `settings`, `tracks`, `tasks`, `journalEntries`, `evidence` and `reviews`; it does not export `meta`.
 
 ### Import process
 
-1. Enforce a 10 MiB file-size ceiling before parsing; reject larger files without parsing or writing.
-2. Parse JSON as untrusted input; reject malformed JSON, unsupported `format` or `formatVersion`, invalid schemas, duplicate IDs, invalid timestamps and broken references.
-3. Preview record counts and the effects of each available mode, including additions, matching IDs, newer imported records, equal timestamps, and soft-deleted records. Do not write during preview.
+1. Enforce the 10 MiB file-size ceiling before parsing.
+2. Parse JSON as untrusted input; reject malformed JSON, unsupported `exportFormatVersion`, schema versions newer than the app, invalid record schemas/dates, mismatched counts, duplicate IDs and broken references.
+3. Preview counts and effects before writing.
 4. Offer exactly two modes:
-   - **Replace everything:** replace the complete local dataset with the validated imported dataset. Require explicit destructive confirmation and offer a pre-import export.
-   - **Merge (newer `updatedAt` wins):** add IDs that do not exist locally; replace a matching local record only when the imported record's `updatedAt` is newer; retain the local record when timestamps are equal or the imported timestamp is older.
-5. Do not offer per-record keep, replace or skip choices in the MVP; per-record conflict resolution is deferred.
-6. Apply the selected, fully validated mode atomically. If any write fails, abort and preserve the prior dataset.
-7. Show a completion summary and retain no imported file contents beyond the user-selected workflow.
+   - **Replace everything:** replace the complete local dataset. Before applying it, offer a one-click download of a backup of current data. If the user skips that optional backup, require an additional explicit confirmation that current data will be erased and cannot be recovered.
+   - **Merge (newer `updatedAt` wins):** add new IDs; replace a matching local record only when imported `updatedAt` is newer; retain local records when timestamps are equal or imported is older.
+5. Apply a selected mode atomically. Any write failure must abort and preserve the prior dataset.
+6. Include soft-deleted records in backups and preserve the winning record's deletion state during later merge behavior.
 
 ## CSV export
 
